@@ -138,7 +138,7 @@ function renderMenuRows() {
     menuRows.push({ id: ++menuRowIdCounter, value: 'normal', count: Math.max(1, totalGuests) });
   }
 
-  container.innerHTML = '';
+  container.replaceChildren();
 
   menuRows.forEach((row) => {
     const rowEl = document.createElement('div');
