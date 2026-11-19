@@ -15,7 +15,7 @@ body {
 
 /* Boho paper texture overlay */
 .paper {
-  background-image: url('/fondo.jpg');
+  background-image: url('/fondo.webp');
   background-size: cover;
   background-position: center;
   background-attachment: scroll;
@@ -67,14 +67,6 @@ body {
   backdrop-filter: blur(4px);
 }
 
-/* Pampas svg subtle wave */
-.arch {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-}
-
 /* Hero name styling */
 .name-script {
   font-family: 'Vidaloka', serif;
@@ -116,8 +108,8 @@ body {
   border-radius: 999px;
   background: #c08566;
   color: #fffaf3;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   font-size: 12px;
@@ -148,8 +140,8 @@ body {
   border-radius: 999px;
   border: 1px solid #c08566;
   color: #9c684f;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   font-size: 11px;
@@ -188,30 +180,6 @@ body {
   box-shadow: 0 6px 20px -6px rgba(156, 170, 139, 0.6) !important;
 }
 
-/* Timeline */
-.timeline-line {
-  position: absolute;
-  left: 19px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, #c08566 20%, #c08566 80%, transparent);
-}
-
-.timeline-dot {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #f5efe6;
-  border: 1.5px solid #c08566;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9c684f;
-  flex-shrink: 0;
-  z-index: 1;
-}
-
 /* Card */
 .card-boho {
   background: rgba(255, 250, 243, 0.7);
@@ -227,13 +195,14 @@ body {
   background: rgba(255, 250, 243, 0.65);
   border: 1px solid rgba(192, 133, 102, 0.3);
   border-radius: 12px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
   color: #3b342d;
   transition: border .2s ease;
 }
 
-.input-boho:focus {
+.input-boho:focus,
+.input-boho:focus-visible {
   outline: none;
   border-color: #9c684f;
   box-shadow: 0 0 0 3px rgba(192, 133, 102, 0.15);
@@ -249,14 +218,6 @@ select.input-boho {
   padding-right: 44px;
 }
 
-/* SVG arch (hero) */
-.arch-svg path {
-  stroke: #c08566;
-  stroke-width: 0.6;
-  fill: none;
-  opacity: 0.4;
-}
-
 /* Image stand-in (mock photo placeholder gradient) */
 .photo-stub {
   background:
@@ -264,39 +225,9 @@ select.input-boho {
     radial-gradient(circle at 30% 30%, rgba(255, 250, 243, 0.6), transparent 60%);
 }
 
-/* Temas de Fondo dinámicos */
-.bg-theme-1 {
-  background-image: url('/bg_embossed.png') !important;
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll;
-}
-.bg-theme-2 {
-  background-image: url('/bg_paper.png') !important;
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll;
-}
-.bg-theme-3 {
-  background-image: url('/bg_flowers_line.png') !important;
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll;
-}
-.bg-theme-4 {
-  background-image: url('/bg_watercolor.png') !important;
-  background-size: cover;
-  background-position: center;
-  background-attachment: scroll;
-}
-
 /* Optimización de Rendimiento para Móviles */
 @media (min-width: 1024px) {
-  .paper,
-  .bg-theme-1,
-  .bg-theme-2,
-  .bg-theme-3,
-  .bg-theme-4 {
+  .paper {
     background-attachment: fixed !important;
   }
 }
@@ -309,5 +240,34 @@ select.input-boho {
   .card-boho {
     background: rgba(255, 250, 243, 0.92) !important;
     backdrop-filter: none !important;
+  }
+}
+
+/* Preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .petal {
+    animation: none !important;
+    display: none !important;
+  }
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-dropdown,
+  .animate-bounce,
+  .btn-copied {
+    animation: none !important;
+  }
+  .btn-boho,
+  .btn-outline {
+    transition: background .2s ease, border-color .2s ease, color .2s ease !important;
+  }
+  .btn-boho:hover,
+  .btn-outline:hover {
+    transform: none !important;
   }
 }

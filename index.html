@@ -3,10 +3,11 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Eliana & Agustín · Nos Casamos</title>
   <meta name="description" content="Invitación de boda · Eliana & Agustín" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -39,7 +40,7 @@
 <body class="paper">
 
   <!-- Floating petals -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+  <div id="petals-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
     <span class="petal" style="left: 8%; animation-duration: 14s; animation-delay: 0s;"></span>
     <span class="petal"
       style="left: 22%; animation-duration: 18s; animation-delay: 3s; background: rgba(156,170,139,0.45);"></span>
@@ -49,414 +50,431 @@
     <span class="petal" style="left: 85%; animation-duration: 15s; animation-delay: 8s;"></span>
   </div>
 
-  <!-- ============ 1. HERO ("Nos casamos") ============ -->
-  <section
-    class="relative h-[100svh] min-h-[580px] flex flex-col items-center justify-center px-6 pt-8 pb-7 sm:pt-10 sm:pb-8 text-center overflow-hidden">
+  <main>
+    <!-- ============ 1. HERO ("Nos casamos") ============ -->
+    <section
+      class="relative h-[100svh] min-h-[580px] flex flex-col items-center justify-center px-6 pt-8 pb-7 sm:pt-10 sm:pb-8 text-center overflow-hidden">
 
-    <div
-      class="relative z-10 w-full max-w-lg h-full max-h-[740px] flex flex-col justify-between items-center mx-auto">
-
-      <!-- Bloque 1: Adorno + Nos Casamos -->
-      <div>
-        <div class="opacity-70 mb-2 sm:mb-3 fade-in">
-          <svg width="115" height="48" viewBox="0 0 120 50" class="mx-auto" xmlns="http://www.w3.org/2000/svg">
-            <g fill="none" stroke="#9caa8b" stroke-width="1" stroke-linecap="round">
-              <path d="M60 45 Q 55 25, 40 10" />
-              <path d="M60 45 Q 65 25, 80 10" />
-              <path d="M60 45 Q 50 30, 30 20" />
-              <path d="M60 45 Q 70 30, 90 20" />
-              <path d="M60 45 L 60 5" />
-            </g>
-            <g fill="#c08566" opacity="0.6">
-              <circle cx="40" cy="10" r="1.5" />
-              <circle cx="80" cy="10" r="1.5" />
-              <circle cx="30" cy="20" r="1.5" />
-              <circle cx="90" cy="20" r="1.5" />
-              <circle cx="60" cy="5" r="1.5" />
-            </g>
-          </svg>
-        </div>
-        <p class="font-sans text-xs tracking-[0.5em] text-clay uppercase fade-in">Nos Casamos</p>
-      </div>
-
-      <!-- Bloque 2: Nombres -->
-      <div>
-        <h1 class="name-script text-terradark text-6xl sm:text-7xl mb-1 sm:mb-2 fade-in delay-100">Eliana</h1>
-        <div class="divider-leaf my-2 sm:my-3 max-w-[200px] mx-auto fade-in delay-200">
-          <span class="font-serif italic text-sage text-base sm:text-lg">&</span>
-        </div>
-        <h1 class="name-script text-terradark text-6xl sm:text-7xl fade-in delay-300">Agustín</h1>
-      </div>
-
-      <!-- Bloque 3: Frase -->
-      <div class="px-2">
-        <p
-          class="font-sans text-sm sm:text-base text-ink/75 max-w-xs sm:max-w-md mx-auto leading-relaxed fade-in delay-300">
-          Después de años juntos, queremos celebrar nuestro amor rodeados de las personas que más queremos. Y vos sos
-          una de
-          ellas.
-        </p>
-      </div>
-
-      <!-- Bloque 4: Fechas y Lugar -->
-      <div class="fade-in delay-500">
-        <p class="font-serif italic text-ink/70 text-base sm:text-lg mb-1.5 sm:mb-2">Sábado</p>
-        <p class="font-serif text-2xl tracking-[0.3em] text-ink uppercase mb-1.5 sm:mb-2">06 · Marzo · 2027</p>
-        <p class="font-sans text-xs tracking-[0.3em] text-clay uppercase">Arequito · Santa Fe</p>
-      </div>
-
-      <!-- Bloque 5: Scroll hint -->
-      <a href="#historia"
-        class="relative z-10 shrink-0 cursor-pointer block hover:opacity-80 transition-opacity">
-        <div class="flex flex-col items-center gap-1.5 text-clay">
-          <span class="font-serif italic text-xs sm:text-sm">desliza</span>
-          <svg width="18" height="26" viewBox="0 0 20 30" class="animate-bounce">
-            <path d="M10 5 L10 22 M 4 16 L 10 22 L 16 16" stroke="#c08566" stroke-width="1.2" fill="none"
-              stroke-linecap="round" />
-          </svg>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ 2. NUESTRA HISTORIA ============ -->
-  <section id="historia" class="relative px-6 py-16 text-center">
-    <div class="divider-leaf max-w-xs mx-auto mb-6 fade-in">
-      <svg width="22" height="22" viewBox="0 0 22 22">
-        <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
-      </svg>
-    </div>
-    <h2 class="font-serif text-3xl text-terradark mb-6 fade-in delay-100">Nosotros</h2>
-    <p class="font-serif text-lg leading-relaxed text-ink/80 max-w-md mx-auto italic fade-in delay-200">
-      "El comienzo de nuestro para siempre"
-    </p>
-
-    <!-- Photo placeholder -->
-    <div class="mt-10 max-w-xs mx-auto fade-in delay-500">
       <div
-        class="photo-stub aspect-[3/4] rounded-2xl shadow-xl border border-terra/20 flex items-center justify-center">
-        <span class="font-serif text-3xl text-cream drop-shadow">A & E</span>
+        class="relative z-10 w-full max-w-lg h-full max-h-[740px] flex flex-col justify-between items-center mx-auto">
+
+        <!-- Bloque 1: Adorno + Nos Casamos -->
+        <div>
+          <div class="opacity-70 mb-2 sm:mb-3 fade-in">
+            <svg width="115" height="48" viewBox="0 0 120 50" class="mx-auto" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <g fill="none" stroke="#9caa8b" stroke-width="1" stroke-linecap="round">
+                <path d="M60 45 Q 55 25, 40 10" />
+                <path d="M60 45 Q 65 25, 80 10" />
+                <path d="M60 45 Q 50 30, 30 20" />
+                <path d="M60 45 Q 70 30, 90 20" />
+                <path d="M60 45 L 60 5" />
+              </g>
+              <g fill="#c08566" opacity="0.6">
+                <circle cx="40" cy="10" r="1.5" />
+                <circle cx="80" cy="10" r="1.5" />
+                <circle cx="30" cy="20" r="1.5" />
+                <circle cx="90" cy="20" r="1.5" />
+                <circle cx="60" cy="5" r="1.5" />
+              </g>
+            </svg>
+          </div>
+          <p class="font-sans text-xs tracking-[0.5em] text-terradark uppercase fade-in">Nos Casamos</p>
+        </div>
+
+        <!-- Bloque 2: Nombres (único h1 en el documento) -->
+        <div>
+          <h1 class="flex flex-col items-center">
+            <span class="name-script text-terradark text-6xl sm:text-7xl mb-1 sm:mb-2 fade-in delay-100 block">Eliana</span>
+            <span class="divider-leaf my-2 sm:my-3 w-full max-w-[200px] mx-auto fade-in delay-200" aria-hidden="true">
+              <span class="font-serif italic text-sagedark text-base sm:text-lg">&amp;</span>
+            </span>
+            <span class="sr-only">y</span>
+            <span class="name-script text-terradark text-6xl sm:text-7xl fade-in delay-300 block">Agustín</span>
+          </h1>
+        </div>
+
+        <!-- Bloque 3: Frase -->
+        <div class="px-2">
+          <p
+            class="font-sans text-sm sm:text-base text-ink/85 max-w-xs sm:max-w-md mx-auto leading-relaxed fade-in delay-300">
+            Después de años juntos, queremos celebrar nuestro amor rodeados de las personas que más queremos. Y vos sos
+            una de
+            ellas.
+          </p>
+        </div>
+
+        <!-- Bloque 4: Fechas y Lugar -->
+        <div class="fade-in delay-500">
+          <p class="font-serif italic text-ink/80 text-base sm:text-lg mb-1.5 sm:mb-2">Sábado</p>
+          <p class="font-serif text-2xl tracking-[0.3em] text-ink uppercase mb-1.5 sm:mb-2">06 · Marzo · 2027</p>
+          <p class="font-sans text-xs tracking-[0.3em] text-terradark uppercase">Arequito · Santa Fe</p>
+        </div>
+
+        <!-- Bloque 5: Scroll hint -->
+        <a href="#historia" aria-label="Deslizar hacia abajo para ver nuestra historia"
+          class="relative z-10 shrink-0 cursor-pointer block hover:opacity-80 transition-opacity">
+          <div class="flex flex-col items-center gap-1.5 text-terradark">
+            <span class="font-serif italic text-xs sm:text-sm">desliza</span>
+            <svg width="18" height="26" viewBox="0 0 20 30" class="animate-bounce" aria-hidden="true">
+              <path d="M10 5 L10 22 M 4 16 L 10 22 L 16 16" stroke="#c08566" stroke-width="1.2" fill="none"
+                stroke-linecap="round" />
+            </svg>
+          </div>
+        </a>
       </div>
-      <p class="font-sans text-[10px] tracking-widest text-clay/60 uppercase mt-2">Foto pareja · reemplazar</p>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ 3. CUANDO Y DONDE ============ -->
-  <section class="relative px-6 py-16">
-    <div class="text-center mb-12">
-      <p class="font-sans text-xs tracking-[0.4em] text-clay uppercase mb-2 fade-in">Detalles del evento</p>
-      <h2 class="font-serif text-3xl text-terradark fade-in delay-100">Cuándo & Dónde</h2>
-    </div>
-
-    <div class="max-w-md mx-auto fade-in delay-300">
-      <div class="card-boho p-8 text-center shadow-sm">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 40 560 245" width="80" height="35" class="mx-auto mb-3">
-          <defs>
-            <style>
-              .r-main {
-                fill: none;
-                stroke: #8c6246;
-                stroke-width: 8.5;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-              }
-
-              .r-inner {
-                fill: none;
-                stroke: #8c6246;
-                stroke-width: 5.5;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-              }
-
-              .r-shine {
-                fill: none;
-                stroke: #8c6246;
-                stroke-width: 4.5;
-                stroke-linecap: round;
-                opacity: 0.75;
-              }
-
-              .r-fill {
-                fill: #FAF6F0;
-                stroke: none;
-              }
-            </style>
-            <mask id="ring-interlock">
-              <rect x="0" y="0" width="600" height="320" fill="white" />
-              <path d="M 212 135 C 212 195, 400 205, 558 145 L 558 215 C 400 275, 212 265, 212 195 Z" fill="black" />
-            </mask>
-          </defs>
-
-          <!-- Anillo Derecho (Base Horizontal) -->
-          <g>
-            <path class="r-fill" d="M 212 130 C 212 68, 558 68, 558 130 L 558 188 C 558 126, 212 126, 212 188 Z" />
-            <path class="r-main" d="M 212 130 C 212 65, 558 65, 558 130" />
-            <path class="r-inner" d="M 226 172 C 265 124, 505 124, 544 172" />
-            <path class="r-shine" d="M 222 133 C 240 78, 530 78, 548 133" />
-            <path class="r-shine" d="M 355 92 L 340 126 M 455 97 L 442 131" />
-
-            <path class="r-fill" d="M 212 130 C 212 195, 558 195, 558 130 L 558 192 C 558 260, 212 260, 212 192 Z" />
-            <path class="r-main" d="M 212 130 L 212 192 M 558 130 L 558 192" />
-            <path class="r-main" d="M 212 130 C 212 196, 558 196, 558 130" />
-            <path class="r-inner" d="M 218 142 C 245 202, 525 202, 552 142" />
-            <path class="r-main" d="M 212 192 C 212 260, 558 260, 558 192" />
-            <path class="r-shine" d="M 225 205 C 265 256, 505 256, 545 205" />
-            <path class="r-shine" d="M 418 190 L 402 234 M 436 188 L 420 232" />
-          </g>
-
-          <!-- Anillo Izquierdo (Parte Trasera Enmascarada) -->
-          <g mask="url(#ring-interlock)">
-            <g transform="translate(205, 155) rotate(-19)">
-              <path class="r-fill"
-                d="M -170 -25 C -170 -105, 170 -105, 170 -25 L 170 30 C 170 -50, -170 -50, -170 30 Z" />
-              <path class="r-main" d="M -170 -25 C -170 -105, 170 -105, 170 -25" />
-              <path class="r-inner" d="M -154 12 C -120 -48, 120 -48, 154 12" />
-
-              <path class="r-fill" d="M -170 -25 C -170 55, 170 55, 170 -25 L 170 32 C 170 112, -170 112, -170 32 Z" />
-              <path class="r-main" d="M -170 -25 L -170 32 M 170 -25 L 170 32" />
-              <path class="r-main" d="M -170 -25 C -170 55, 170 55, 170 -25" />
-              <path class="r-inner" d="M -162 -12 C -130 58, 130 58, 162 -12" />
-              <path class="r-main" d="M -170 32 C -170 112, 170 112, 170 32" />
-              <path class="r-shine" d="M -155 48 C -115 108, 115 108, 155 48" />
-            </g>
-          </g>
-
-          <!-- Anillo Izquierdo (Frente que cruza por arriba) -->
-          <g>
-            <g transform="translate(205, 155) rotate(-19)">
-              <path class="r-fill"
-                d="M -170 -25 C -170 -105, 170 -105, 170 -25 L 152 10 C 115 -48, -115 -48, -152 10 Z" />
-              <path class="r-main" d="M -170 -25 C -170 -105, 170 -105, 170 -25" />
-              <path class="r-shine" d="M -162 -28 C -140 -95, 140 -95, 162 -28" />
-              <path class="r-main" d="M -155 10 C -120 -50, 120 -50, 155 10" />
-
-              <path class="r-fill" d="M -170 -25 C -170 42, 40 52, 125 18 L 125 74 C 40 105, -170 98, -170 32 Z" />
-              <path class="r-main" d="M -170 -25 L -170 32" />
-              <path class="r-main" d="M -170 -25 C -170 55, 170 55, 170 -25" />
-              <path class="r-inner" d="M -162 -12 C -130 58, 130 58, 162 -12" />
-              <path class="r-main" d="M -170 32 C -170 112, 170 112, 170 32" />
-              <path class="r-shine" d="M -155 48 C -115 108, 115 108, 155 48" />
-              <path class="r-shine" d="M -90 -69 L -105 -36 M -10 38 L -25 84 M 8 38 L -7 84" />
-            </g>
-          </g>
+    <!-- ============ 2. NUESTRA HISTORIA ============ -->
+    <section id="historia" class="relative px-6 py-16 text-center">
+      <div class="divider-leaf max-w-xs mx-auto mb-6 fade-in" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22">
+          <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
         </svg>
-
-        <p class="font-sans text-xs tracking-[0.3em] text-clay uppercase mb-2">Sábado 6 de Marzo de 2027</p>
-
-        <div class="flex justify-center items-center gap-6 my-4">
-          <div>
-            <p class="font-sans text-[10px] tracking-widest text-clay/70 uppercase">Ceremonia</p>
-            <h3 class="font-serif text-2xl text-ink font-semibold">20:00 hs</h3>
-          </div>
-          <div class="w-[1px] h-8 bg-terra/25"></div>
-          <div>
-            <p class="font-sans text-[10px] tracking-widest text-clay/70 uppercase">Fiesta</p>
-            <h3 class="font-serif text-2xl text-ink font-semibold">21:00 hs</h3>
-          </div>
-        </div>
-
-        <div class="divider-leaf max-w-[140px] mx-auto my-4">
-          <svg width="14" height="14" viewBox="0 0 22 22">
-            <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
-          </svg>
-        </div>
-
-        <p class="font-serif text-xl text-terradark mb-1">Salón Chico de 9 de Julio</p>
-        <p class="font-sans text-sm text-ink/70 leading-relaxed">Arequito<br />Santa Fe, Argentina</p>
-        <div class="mt-6 flex justify-center">
-          <a href="https://maps.google.com/?q=Arequito+Santa+Fe" target="_blank"
-            class="btn-outline w-full sm:w-auto justify-center">Ver mapa</a>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") ============ -->
-  <section class="relative px-6 py-12 text-center fade-in">
-    <p class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</p>
-    <p class="font-serif italic text-ink/70 mb-8">¡Cada vez falta menos!</p>
-    <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
-      <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-        <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
-        <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-clay uppercase mt-1">Días</div>
-      </div>
-      <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-        <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
-        <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-clay uppercase mt-1">Horas</div>
-      </div>
-      <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-        <div id="cd-mins" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
-        <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-clay uppercase mt-1">Min</div>
-      </div>
-      <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-        <div id="cd-secs" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
-        <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-clay uppercase mt-1">Seg</div>
-      </div>
-    </div>
-    <div class="mt-8 flex justify-center">
-      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+de+Eliana+y+Agust%C3%ADn&dates=20270306T230000Z/20270307T090000Z&details=¡Los+esperamos+para+festejar!&location=Arequito,+Santa+Fe,+Argentina"
-        target="_blank" class="btn-boho w-full sm:w-auto justify-center">
-        Agendar
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ 7. PRECIO DE LA TARJETA ============ -->
-  <section class="relative px-6 py-16 fade-in">
-    <div class="text-center mb-8">
-      <h2 class="font-serif text-3xl text-terradark">Valor de la tarjeta</h2>
-    </div>
-
-    <div class="max-w-md mx-auto grid grid-cols-2 gap-4">
-      <div class="card-boho p-6 text-center">
-        <p class="font-sans text-xs tracking-widest text-clay uppercase mb-1">Mayores</p>
-        <p id="price-adult-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ A confirmar</p>
-        <p class="font-sans text-[10px] text-ink/60 italic">Valor general</p>
-      </div>
-      <div class="card-boho p-6 text-center">
-        <p class="font-sans text-xs tracking-widest text-clay uppercase mb-1">Menores</p>
-        <p id="price-child-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ A confirmar</p>
-        <p class="font-sans text-[10px] text-ink/60 italic">Niños (hasta 10 años)</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 8. CONFIRMA ASISTENCIA (RSVP) ============ -->
-  <section class="relative px-6 py-16 fade-in">
-    <div class="card-boho p-8 max-w-md mx-auto text-center shadow-sm">
-      <p class="font-sans text-xs tracking-[0.4em] text-clay uppercase mb-2">Confirmá tu asistencia</p>
-      <h2 class="font-serif text-3xl text-terradark mb-2">¿Venís?</h2>
-      <p class="font-serif italic text-ink/70 mb-6">Agradecemos confirmar tu asistencia antes de Febrero.</p>
-
-      <form id="rsvp-form" class="space-y-3 text-left">
-        <input type="text" id="guest-name" placeholder="Nombre y apellido" class="input-boho" required />
-
-        <div class="space-y-2 mt-4">
-          <label class="block font-sans text-[10px] tracking-widest text-clay uppercase ml-1">¿Vas a poder
-            asistir?</label>
-          <div class="flex flex-wrap items-center gap-4 ml-1">
-            <label class="flex items-center gap-2 font-sans text-sm text-ink/80 cursor-pointer">
-              <input type="radio" name="attendance" value="yes" class="accent-terradark w-4 h-4" required />
-              ¡Sí, asisto!
-            </label>
-            <label class="flex items-center gap-2 font-sans text-sm text-ink/80 cursor-pointer">
-              <input type="radio" name="attendance" value="no" class="accent-terradark w-4 h-4" required />
-              Lo siento, no asisto
-            </label>
-          </div>
-        </div>
-
-        <div id="rsvp-details" class="hidden space-y-3 mt-4 animate-dropdown">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block font-sans text-[10px] tracking-widest text-clay uppercase mb-1 ml-1">Mayores</label>
-              <input type="number" id="adults-count" min="0" max="10" placeholder="0" value="0" class="input-boho" />
-            </div>
-            <div>
-              <label class="block font-sans text-[10px] tracking-widest text-clay uppercase mb-1 ml-1">Menores</label>
-              <input type="number" id="kids-count" min="0" max="10" placeholder="0" value="0" class="input-boho" />
-            </div>
-          </div>
-
-          <!-- Sección de Menús y Preferencias -->
-          <div class="space-y-2 mt-4">
-            <div class="flex items-center justify-between ml-1">
-              <label class="block font-sans text-[10px] tracking-widest text-clay uppercase">Menú y preferencias</label>
-              <span id="menu-count-summary" class="hidden font-sans text-[11px] font-medium transition-colors"></span>
-            </div>
-
-            <!-- Contenedor dinámico de filas de menús -->
-            <div id="menu-rows-container" class="space-y-2.5">
-              <!-- Se inicializa dinámicamente -->
-            </div>
-
-            <!-- Botón para agregar otro tipo de menú si hay más de 1 persona -->
-            <div id="add-menu-container" class="hidden pt-1">
-              <button type="button" id="btn-add-menu"
-                class="btn-outline !py-2 !px-3.5 !text-xs !border-dashed flex items-center gap-1.5 hover:border-terradark transition-all">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <span>Agregar otra preferencia de menú</span>
-              </button>
-            </div>
-
-            <!-- Mensaje de aviso de discrepancia entre personas y menús -->
-            <div id="menu-error-message"
-              class="hidden p-2.5 rounded-xl bg-rose/20 border border-terra/30 text-xs font-sans text-terradark flex items-start gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <span id="menu-error-text"></span>
-            </div>
-          </div>
-
-          <div>
-            <label
-              class="block font-sans text-[10px] tracking-widest text-clay uppercase mb-1 ml-1">Aclaraciones</label>
-            <textarea id="rsvp-notes" placeholder="Ej: Somos 3 adultos y 1 menú celíaco menor..."
-              class="input-boho resize-none" rows="2"></textarea>
-          </div>
-        </div>
-
-        <button type="submit" id="btn-submit-rsvp" class="btn-boho w-full justify-center mt-3">Enviar respuesta</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ 9. DATOS DE TRANSFERENCIA (ALIAS Y CBU) ============ -->
-  <section id="transfer-section"
-    class="relative px-6 py-16 text-center bg-sand/10 hidden opacity-0 transition-all duration-1000 ease-out translate-y-10">
-    <div class="divider-leaf max-w-xs mx-auto mb-6">
-      <svg width="22" height="22" viewBox="0 0 22 22">
-        <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
-      </svg>
-    </div>
-    <p class="font-sans text-xs tracking-[0.4em] text-clay uppercase mb-2">Pago de la tarjeta</p>
-    <h2 class="font-serif text-3xl text-terradark mb-4">Confirmación de Pago</h2>
-    <p class="font-serif italic text-ink/70 max-w-md mx-auto mb-8 leading-relaxed">
-      Para hacer efectivo el valor de la tarjeta y ayudarnos con la organización del evento, te facilitamos nuestra
-      cuenta bancaria para realizar la transferencia. <br><br><strong>Una vez realizado el pago, por favor envianos el
-        comprobante por WhatsApp.</strong>
-    </p>
-    <div class="card-boho p-6 max-w-sm mx-auto shadow-sm">
-      <div id="payment-total-section" class="mb-5 hidden">
-        <p class="font-sans text-xs tracking-widest text-clay uppercase mb-1">Total a transferir</p>
-        <p id="payment-total-amount" class="font-serif text-3xl text-terradark font-bold">$ 0</p>
-        <div class="w-full h-[1px] bg-terra/20 my-4"></div>
-      </div>
-      <p class="font-sans text-xs tracking-widest text-clay uppercase mb-2">Alias de la tarjeta</p>
-      <p id="account-alias" class="font-serif text-xl text-terradark font-medium mb-4 select-all">noscasamos.eliyagus
+      <h2 class="font-serif text-3xl text-terradark mb-6 fade-in delay-100">Nosotros</h2>
+      <p class="font-serif text-lg leading-relaxed text-ink/85 max-w-md mx-auto italic fade-in delay-200">
+        "El comienzo de nuestro para siempre"
       </p>
-      <p class="font-sans text-xs tracking-widest text-clay uppercase mb-2">CVU</p>
-      <p id="account-cvu"
-        class="font-mono text-xs text-ink/80 break-all bg-cream/50 p-2 rounded border border-terra/10 select-all">
-        0000003100001253125432</p>
-      <div class="grid grid-cols-2 gap-3 mt-5">
-        <button id="copy-alias-btn" class="btn-outline justify-center !px-3 !py-2.5 !text-xs !tracking-wider">Copiar
-          alias</button>
-        <button id="copy-cvu-btn" class="btn-outline justify-center !px-3 !py-2.5 !text-xs !tracking-wider">Copiar
-          CVU</button>
+
+      <!-- Photo placeholder -->
+      <div class="mt-10 max-w-xs mx-auto fade-in delay-500">
+        <div
+          class="photo-stub aspect-[3/4] rounded-2xl shadow-xl border border-terra/20 flex items-center justify-center">
+          <span class="font-serif text-3xl text-cream drop-shadow">A &amp; E</span>
+        </div>
+        <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-2">Foto pareja · reemplazar</p>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ============ 3. CUANDO Y DONDE ============ -->
+    <section class="relative px-6 py-16">
+      <div class="text-center mb-12">
+        <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2 fade-in">Detalles del evento</p>
+        <h2 class="font-serif text-3xl text-terradark fade-in delay-100">Cuándo &amp; Dónde</h2>
+      </div>
+
+      <div class="max-w-md mx-auto fade-in delay-300">
+        <div class="card-boho p-8 text-center shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 40 560 245" width="80" height="35" class="mx-auto mb-3"
+            aria-hidden="true">
+            <defs>
+              <style>
+                .r-main {
+                  fill: none;
+                  stroke: #8c6246;
+                  stroke-width: 8.5;
+                  stroke-linecap: round;
+                  stroke-linejoin: round;
+                }
+
+                .r-inner {
+                  fill: none;
+                  stroke: #8c6246;
+                  stroke-width: 5.5;
+                  stroke-linecap: round;
+                  stroke-linejoin: round;
+                }
+
+                .r-shine {
+                  fill: none;
+                  stroke: #8c6246;
+                  stroke-width: 4.5;
+                  stroke-linecap: round;
+                  opacity: 0.75;
+                }
+
+                .r-fill {
+                  fill: #FAF6F0;
+                  stroke: none;
+                }
+              </style>
+              <mask id="ring-interlock">
+                <rect x="0" y="0" width="600" height="320" fill="white" />
+                <path d="M 212 135 C 212 195, 400 205, 558 145 L 558 215 C 400 275, 212 265, 212 195 Z" fill="black" />
+              </mask>
+            </defs>
+
+            <!-- Anillo Derecho (Base Horizontal) -->
+            <g>
+              <path class="r-fill" d="M 212 130 C 212 68, 558 68, 558 130 L 558 188 C 558 126, 212 126, 212 188 Z" />
+              <path class="r-main" d="M 212 130 C 212 65, 558 65, 558 130" />
+              <path class="r-inner" d="M 226 172 C 265 124, 505 124, 544 172" />
+              <path class="r-shine" d="M 222 133 C 240 78, 530 78, 548 133" />
+              <path class="r-shine" d="M 355 92 L 340 126 M 455 97 L 442 131" />
+
+              <path class="r-fill" d="M 212 130 C 212 195, 558 195, 558 130 L 558 192 C 558 260, 212 260, 212 192 Z" />
+              <path class="r-main" d="M 212 130 L 212 192 M 558 130 L 558 192" />
+              <path class="r-main" d="M 212 130 C 212 196, 558 196, 558 130" />
+              <path class="r-inner" d="M 218 142 C 245 202, 525 202, 552 142" />
+              <path class="r-main" d="M 212 192 C 212 260, 558 260, 558 192" />
+              <path class="r-shine" d="M 225 205 C 265 256, 505 256, 545 205" />
+              <path class="r-shine" d="M 418 190 L 402 234 M 436 188 L 420 232" />
+            </g>
+
+            <!-- Anillo Izquierdo (Parte Trasera Enmascarada) -->
+            <g mask="url(#ring-interlock)">
+              <g transform="translate(205, 155) rotate(-19)">
+                <path class="r-fill"
+                  d="M -170 -25 C -170 -105, 170 -105, 170 -25 L 170 30 C 170 -50, -170 -50, -170 30 Z" />
+                <path class="r-main" d="M -170 -25 C -170 -105, 170 -105, 170 -25" />
+                <path class="r-inner" d="M -154 12 C -120 -48, 120 -48, 154 12" />
+
+                <path class="r-fill" d="M -170 -25 C -170 55, 170 55, 170 -25 L 170 32 C 170 112, -170 112, -170 32 Z" />
+                <path class="r-main" d="M -170 -25 L -170 32 M 170 -25 L 170 32" />
+                <path class="r-main" d="M -170 -25 C -170 55, 170 55, 170 -25" />
+                <path class="r-inner" d="M -162 -12 C -130 58, 130 58, 162 -12" />
+                <path class="r-main" d="M -170 32 C -170 112, 170 112, 170 32" />
+                <path class="r-shine" d="M -155 48 C -115 108, 115 108, 155 48" />
+              </g>
+            </g>
+
+            <!-- Anillo Izquierdo (Frente que cruza por arriba) -->
+            <g>
+              <g transform="translate(205, 155) rotate(-19)">
+                <path class="r-fill"
+                  d="M -170 -25 C -170 -105, 170 -105, 170 -25 L 152 10 C 115 -48, -115 -48, -152 10 Z" />
+                <path class="r-main" d="M -170 -25 C -170 -105, 170 -105, 170 -25" />
+                <path class="r-shine" d="M -162 -28 C -140 -95, 140 -95, 162 -28" />
+                <path class="r-main" d="M -155 10 C -120 -50, 120 -50, 155 10" />
+
+                <path class="r-fill" d="M -170 -25 C -170 42, 40 52, 125 18 L 125 74 C 40 105, -170 98, -170 32 Z" />
+                <path class="r-main" d="M -170 -25 L -170 32" />
+                <path class="r-main" d="M -170 -25 C -170 55, 170 55, 170 -25" />
+                <path class="r-inner" d="M -162 -12 C -130 58, 130 58, 162 -12" />
+                <path class="r-main" d="M -170 32 C -170 112, 170 112, 170 32" />
+                <path class="r-shine" d="M -155 48 C -115 108, 115 108, 155 48" />
+                <path class="r-shine" d="M -90 -69 L -105 -36 M -10 38 L -25 84 M 8 38 L -7 84" />
+              </g>
+            </g>
+          </svg>
+
+          <p class="font-sans text-xs tracking-[0.3em] text-terradark uppercase mb-2">Sábado 6 de Marzo de 2027</p>
+
+          <div class="flex justify-center items-center gap-6 my-4">
+            <div>
+              <p class="font-sans text-[11px] tracking-widest text-terradark uppercase">Ceremonia</p>
+              <h3 class="font-serif text-2xl text-ink font-semibold">20:00 hs</h3>
+            </div>
+            <div class="w-[1px] h-8 bg-terra/25" aria-hidden="true"></div>
+            <div>
+              <p class="font-sans text-[11px] tracking-widest text-terradark uppercase">Fiesta</p>
+              <h3 class="font-serif text-2xl text-ink font-semibold">21:00 hs</h3>
+            </div>
+          </div>
+
+          <div class="divider-leaf max-w-[140px] mx-auto my-4" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 22 22">
+              <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
+            </svg>
+          </div>
+
+          <p class="font-serif text-xl text-terradark mb-1">Salón Chico de 9 de Julio</p>
+          <p class="font-sans text-sm text-ink/80 leading-relaxed">Arequito<br />Santa Fe, Argentina</p>
+          <div class="mt-6 flex justify-center">
+            <a href="https://maps.google.com/?q=Arequito+Santa+Fe" target="_blank" rel="noopener noreferrer"
+              class="btn-outline w-full sm:w-auto justify-center">Ver mapa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") ============ -->
+    <section class="relative px-6 py-12 text-center fade-in">
+      <h2 class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</h2>
+      <p id="countdown-subtitle" class="font-serif italic text-ink/80 mb-8">¡Cada vez falta menos!</p>
+
+      <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+        <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
+          <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Días</div>
+        </div>
+        <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
+          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Horas</div>
+        </div>
+        <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
+          <div id="cd-mins" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Min</div>
+        </div>
+        <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
+          <div id="cd-secs" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Seg</div>
+        </div>
+      </div>
+
+      <div id="countdown-arrived" class="hidden max-w-md mx-auto card-boho p-6 my-2">
+        <p class="font-serif text-2xl sm:text-3xl text-terradark">¡Llegó el gran día!</p>
+        <p class="font-serif italic text-ink/80 text-sm sm:text-base mt-1">Hoy celebramos nuestro casamiento.</p>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+de+Eliana+y+Agust%C3%ADn&dates=20270306T230000Z/20270307T090000Z&details=¡Los+esperamos+para+festejar!&location=Arequito,+Santa+Fe,+Argentina"
+          target="_blank" rel="noopener noreferrer" class="btn-boho w-full sm:w-auto justify-center">
+          Agendar
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 7. PRECIO DE LA TARJETA ============ -->
+    <section class="relative px-6 py-16 fade-in">
+      <div class="text-center mb-8">
+        <h2 class="font-serif text-3xl text-terradark">Valor de la tarjeta</h2>
+      </div>
+
+      <div class="max-w-md mx-auto grid grid-cols-2 gap-4">
+        <div class="card-boho p-6 text-center">
+          <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Mayores</p>
+          <p id="price-adult-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ A confirmar</p>
+          <p class="font-sans text-[11px] text-ink/75 italic">Valor general</p>
+        </div>
+        <div class="card-boho p-6 text-center">
+          <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Menores</p>
+          <p id="price-child-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ A confirmar</p>
+          <p class="font-sans text-[11px] text-ink/75 italic">Niños (hasta 10 años)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. CONFIRMA ASISTENCIA (RSVP) ============ -->
+    <section class="relative px-6 py-16 fade-in">
+      <div class="card-boho p-8 max-w-md mx-auto text-center shadow-sm">
+        <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2">Confirmá tu asistencia</p>
+        <h2 class="font-serif text-3xl text-terradark mb-2">¿Venís?</h2>
+        <p class="font-serif italic text-ink/80 mb-6">Agradecemos confirmar tu asistencia antes de Febrero.</p>
+
+        <form id="rsvp-form" class="space-y-3 text-left">
+          <div>
+            <label for="guest-name" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Nombre y apellido</label>
+            <input type="text" id="guest-name" name="guest-name" autocomplete="name" placeholder="Nombre y apellido" class="input-boho" required />
+          </div>
+
+          <fieldset class="space-y-2 mt-4 border-0 p-0 m-0">
+            <legend class="block font-sans text-[11px] tracking-widest text-terradark uppercase ml-1 mb-1">¿Vas a poder
+              asistir?</legend>
+            <div class="flex flex-wrap items-center gap-4 ml-1">
+              <label for="attendance-yes" class="flex items-center gap-2 font-sans text-sm text-ink/85 cursor-pointer">
+                <input type="radio" id="attendance-yes" name="attendance" value="yes" class="accent-terradark w-4 h-4" required />
+                ¡Sí, asisto!
+              </label>
+              <label for="attendance-no" class="flex items-center gap-2 font-sans text-sm text-ink/85 cursor-pointer">
+                <input type="radio" id="attendance-no" name="attendance" value="no" class="accent-terradark w-4 h-4" required />
+                Lo siento, no asisto
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="rsvp-details" class="hidden space-y-3 mt-4 animate-dropdown">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="adults-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Mayores</label>
+                <input type="number" id="adults-count" name="adults-count" min="0" max="10" placeholder="0" value="0" class="input-boho" />
+              </div>
+              <div>
+                <label for="kids-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Menores</label>
+                <input type="number" id="kids-count" name="kids-count" min="0" max="10" placeholder="0" value="0" class="input-boho" />
+              </div>
+            </div>
+
+            <!-- Sección de Menús y Preferencias -->
+            <div class="space-y-2 mt-4">
+              <div class="flex items-center justify-between ml-1">
+                <span id="menu-preferences-label" class="block font-sans text-[11px] tracking-widest text-terradark uppercase">Menú y preferencias</span>
+                <span id="menu-count-summary" class="hidden font-sans text-[11px] font-medium transition-colors" aria-live="polite"></span>
+              </div>
+
+              <!-- Contenedor dinámico de filas de menús -->
+              <div id="menu-rows-container" class="space-y-2.5" role="group" aria-labelledby="menu-preferences-label">
+                <!-- Se inicializa dinámicamente -->
+              </div>
+
+              <!-- Botón para agregar otro tipo de menú si hay más de 1 persona -->
+              <div id="add-menu-container" class="hidden pt-1">
+                <button type="button" id="btn-add-menu"
+                  class="btn-outline !py-2 !px-3.5 !text-xs !border-dashed flex items-center gap-1.5 hover:border-terradark transition-all">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Agregar otra preferencia de menú</span>
+                </button>
+              </div>
+
+              <!-- Mensaje de aviso de discrepancia entre personas y menús -->
+              <div id="menu-error-message" role="alert"
+                class="hidden p-2.5 rounded-xl bg-rose/20 border border-terra/30 text-xs font-sans text-terradark flex items-start gap-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="menu-error-text"></span>
+              </div>
+            </div>
+
+            <div>
+              <label for="rsvp-notes"
+                class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Aclaraciones</label>
+              <textarea id="rsvp-notes" name="rsvp-notes" placeholder="Ej: Somos 3 adultos y 1 menú celíaco menor..."
+                class="input-boho resize-none" rows="2"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-rsvp" class="btn-boho w-full justify-center mt-3">Enviar respuesta</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ 9. DATOS DE TRANSFERENCIA (ALIAS Y CBU) ============ -->
+    <section id="transfer-section"
+      class="relative px-6 py-16 text-center bg-sand/10 hidden opacity-0 transition-all duration-1000 ease-out translate-y-10">
+      <div class="divider-leaf max-w-xs mx-auto mb-6" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22">
+          <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
+        </svg>
+      </div>
+      <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2">Pago de la tarjeta</p>
+      <h2 class="font-serif text-3xl text-terradark mb-4">Confirmación de Pago</h2>
+      <p class="font-serif italic text-ink/80 max-w-md mx-auto mb-8 leading-relaxed">
+        Para hacer efectivo el valor de la tarjeta y ayudarnos con la organización del evento, te facilitamos nuestra
+        cuenta bancaria para realizar la transferencia. <br><br><strong>Una vez realizado el pago, por favor envianos el
+          comprobante por WhatsApp.</strong>
+      </p>
+      <div class="card-boho p-6 max-w-sm mx-auto shadow-sm">
+        <div id="payment-total-section" class="mb-5 hidden">
+          <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Total a transferir</p>
+          <p id="payment-total-amount" class="font-serif text-3xl text-terradark font-bold">$ 0</p>
+          <div class="w-full h-[1px] bg-terra/20 my-4" aria-hidden="true"></div>
+        </div>
+        <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-2">Alias de la tarjeta</p>
+        <p id="account-alias" class="font-serif text-xl text-terradark font-medium mb-4 select-all">noscasamos.eliyagus
+        </p>
+        <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-2">CVU</p>
+        <p id="account-cvu"
+          class="font-mono text-xs sm:text-sm text-ink/90 break-all bg-cream/50 p-2.5 rounded border border-terra/15 select-all">
+          0000003100001253125432</p>
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <button type="button" id="copy-alias-btn" class="btn-outline justify-center !px-3 !py-2.5 !text-xs !tracking-wider">Copiar
+            alias</button>
+          <button type="button" id="copy-cvu-btn" class="btn-outline justify-center !px-3 !py-2.5 !text-xs !tracking-wider">Copiar
+            CVU</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="relative px-6 py-16 text-center">
-    <div class="opacity-70 mb-6">
+    <div class="opacity-70 mb-6" aria-hidden="true">
       <svg width="80" height="40" viewBox="0 0 80 40" class="mx-auto">
         <g fill="none" stroke="#9caa8b" stroke-width="1" stroke-linecap="round">
           <path d="M40 35 Q 35 20, 25 8" />
@@ -466,15 +484,15 @@
       </svg>
     </div>
     <p class="font-serif text-2xl text-terradark mb-2">¡Gracias!</p>
-    <p class="font-serif italic text-ink/70 max-w-xs mx-auto">Es un honor que nos acompañes en esta ocasión tan
+    <p class="font-serif italic text-ink/80 max-w-xs mx-auto">Es un honor que nos acompañes en esta ocasión tan
       especial.</p>
-    <p class="font-sans text-[10px] tracking-widest text-clay/60 uppercase mt-10">Eliana & Agustín · 2027</p>
+    <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-10">Eliana &amp; Agustín · 2027</p>
   </footer>
 
   <!-- Toast Notification -->
-  <div id="toast-success"
+  <div id="toast-success" role="status" aria-live="polite" aria-atomic="true"
     class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-400 flex items-center gap-3 bg-white/95 px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl shadow-xl border border-terra/20 backdrop-blur-md pointer-events-none max-w-[calc(100vw-32px)] sm:max-w-md w-max">
-    <div id="toast-icon-wrapper" class="shrink-0 flex items-center justify-center">
+    <div id="toast-icon-wrapper" class="shrink-0 flex items-center justify-center" aria-hidden="true">
       <svg id="toast-icon-success" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9caa8b"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -488,8 +506,8 @@
       </svg>
     </div>
     <div class="flex flex-col text-left justify-center min-w-0">
-      <span id="toast-title" class="font-serif text-terradark text-sm leading-snug whitespace-nowrap"></span>
-      <span id="toast-subtitle" class="font-serif text-terradark text-sm leading-snug whitespace-nowrap"></span>
+      <span id="toast-title" class="font-serif text-terradark text-sm font-semibold leading-snug"></span>
+      <span id="toast-subtitle" class="font-serif text-terradark text-sm leading-snug break-words"></span>
     </div>
     <p id="toast-message" class="hidden"></p>
   </div>
