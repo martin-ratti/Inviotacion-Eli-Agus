@@ -3,8 +3,7 @@
 Este repositorio contiene el código fuente de la invitación web para el casamiento de Agustín y Eliana (06/03/2027). La página está diseñada con un estilo Boho, moderno y minimalista, e incluye un sistema de confirmación de asistencia (RSVP) conectado directamente a un Google Sheet.
 
 ## 📊 Base de Datos (Google Sheets)
-Todas las respuestas de los invitados se guardan automáticamente en este Excel.
-👉 **[Abrir Google Sheets de Confirmaciones](https://docs.google.com/spreadsheets/d/12LPwu0b-StGkWlkkgMBpfqFU8YZVyRN8qUvFF1CA9Co/edit?gid=0#gid=0)**
+Todas las respuestas de los invitados se guardan automáticamente en una planilla privada de Google Sheets administrada por los novios.
 
 ### ¿Cómo funciona la integración?
 1. Cuando un invitado completa el formulario, la web envía los datos a una URL de **Google Apps Script**.

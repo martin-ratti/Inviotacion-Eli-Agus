@@ -1,4 +1,19 @@
 const SHEET_NAME = "Hoja 1";
+const PRICE_ADULT = 35000;
+const PRICE_CHILD = 15000;
+
+function sanitizeForSheet(value, fallback = "-") {
+  if (value === null || value === undefined) return fallback;
+  const str = String(value).trim();
+  if (!str) return fallback;
+  return /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+}
+
+function clampCount(value) {
+  const num = parseInt(value, 10);
+  if (isNaN(num) || num < 0) return 0;
+  return Math.min(num, 20);
+}
 
 /*
  * Columnas (fila 1 del Sheet):
@@ -7,7 +22,10 @@ const SHEET_NAME = "Hoja 1";
  *  K Aclaraciones | L Pagado (checkbox)
  */
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(10000);
+
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
     const data = JSON.parse(e.postData.contents);
 
@@ -23,18 +41,28 @@ function doPost(e) {
     const fecha = new Date().toLocaleString("es-AR", opcionesFecha);
     // ------------------------------------------------
 
+    const asisteStr = data.asiste === "Sí" ? "Sí" : "No";
+    const mayores = asisteStr === "Sí" ? clampCount(data.mayores) : 0;
+    const menores = asisteStr === "Sí" ? clampCount(data.menores) : 0;
+    const total = (mayores * PRICE_ADULT) + (menores * PRICE_CHILD);
+
+    const sinRestricciones = asisteStr === "Sí" ? clampCount(data.sinRestricciones) : 0;
+    const celiaco = asisteStr === "Sí" ? clampCount(data.celiaco) : 0;
+    const vegetariano = asisteStr === "Sí" ? clampCount(data.vegetariano) : 0;
+    const vegano = asisteStr === "Sí" ? clampCount(data.vegano) : 0;
+
     const rowData = [
       fecha,
-      data.nombre || "-",
-      data.asiste || "-",
-      data.mayores || 0,
-      data.menores || 0,
-      data.total || 0,
-      data.sinRestricciones || 0,
-      data.celiaco || 0,
-      data.vegetariano || 0,
-      data.vegano || 0,
-      data.aclaraciones || "-"
+      sanitizeForSheet(data.nombre, "-"),
+      asisteStr,
+      mayores,
+      menores,
+      total,
+      sinRestricciones,
+      celiaco,
+      vegetariano,
+      vegano,
+      sanitizeForSheet(data.aclaraciones, "-")
     ];
 
     // Inserta los datos en la nueva fila
@@ -50,13 +78,9 @@ function doPost(e) {
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": error.message }))
       .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    try {
+      lock.releaseLock();
+    } catch (_) {}
   }
-}
-
-function doOptions(e) {
-  return ContentService.createTextOutput("")
-    .setMimeType(ContentService.MimeType.JSON)
-    .setHeader("Access-Control-Allow-Origin", "*")
-    .setHeader("Access-Control-Allow-Methods", "POST, OPTIONS")
-    .setHeader("Access-Control-Allow-Headers", "Content-Type");
 }
