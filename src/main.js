@@ -1,19 +1,56 @@
+// Preferencia de movimiento reducido del sistema
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function applyReducedMotionPreference() {
+  const petalsContainer = document.getElementById('petals-container');
+  if (petalsContainer) {
+    petalsContainer.classList.toggle('hidden', reducedMotionQuery.matches);
+  }
+}
+
+applyReducedMotionPreference();
+if (typeof reducedMotionQuery.addEventListener === 'function') {
+  reducedMotionQuery.addEventListener('change', applyReducedMotionPreference);
+}
+
 // Configuración de la cuenta regresiva
 const targetDate = new Date('2027-03-06T20:00:00-03:00').getTime();
+let countdownInterval = null;
 
 function updateCountdown() {
   const now = Date.now();
-  const diff = Math.max(0, targetDate - now);
-
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
+  const rawDiff = targetDate - now;
+  const diff = Math.max(0, rawDiff);
 
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
   const minsEl = document.getElementById('cd-mins');
   const secsEl = document.getElementById('cd-secs');
+  const gridEl = document.getElementById('countdown-grid');
+  const arrivedEl = document.getElementById('countdown-arrived');
+  const subtitleEl = document.getElementById('countdown-subtitle');
+
+  if (rawDiff <= 0) {
+    if (daysEl) daysEl.textContent = '00';
+    if (hoursEl) hoursEl.textContent = '00';
+    if (minsEl) minsEl.textContent = '00';
+    if (secsEl) secsEl.textContent = '00';
+
+    if (gridEl) gridEl.classList.add('hidden');
+    if (subtitleEl) subtitleEl.classList.add('hidden');
+    if (arrivedEl) arrivedEl.classList.remove('hidden');
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
 
   if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
   if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
@@ -22,8 +59,8 @@ function updateCountdown() {
 }
 
 // Iniciar cuenta regresiva
+countdownInterval = setInterval(updateCountdown, 1000);
 updateCountdown();
-setInterval(updateCountdown, 1000);
 
 // Feedback háptico global para todos los botones del sitio al tocarlos
 document.querySelectorAll('.btn-boho, .btn-outline').forEach(btn => {
@@ -49,7 +86,11 @@ const fadeInObserver = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 document.querySelectorAll('.fade-in').forEach((el) => {
-  fadeInObserver.observe(el);
+  if (reducedMotionQuery.matches) {
+    el.classList.add('visible');
+  } else {
+    fadeInObserver.observe(el);
+  }
 });
 
 // Manejo del Formulario de RSVP
@@ -72,8 +113,8 @@ let menuRows = [
 ];
 
 function getTotalGuests() {
-  const adults = parseInt(document.getElementById('adults-count')?.value) || 0;
-  const kids = parseInt(document.getElementById('kids-count')?.value) || 0;
+  const adults = parseInt(document.getElementById('adults-count')?.value, 10) || 0;
+  const kids = parseInt(document.getElementById('kids-count')?.value, 10) || 0;
   return adults + kids;
 }
 
@@ -86,21 +127,21 @@ function updateMenuValidation() {
 
   if (!summaryEl || !errorMsg || !errorText) return;
 
-  if (totalGuests <= 1) {
+  if (totalGuests <= 1 && menuRows.length <= 1) {
     summaryEl.classList.add('hidden');
     errorMsg.classList.add('hidden');
     if (addContainer) addContainer.classList.add('hidden');
     return;
   }
 
-  const assignedSum = menuRows.reduce((sum, r) => sum + (parseInt(r.count) || 0), 0);
+  const assignedSum = menuRows.reduce((sum, r) => sum + (parseInt(r.count, 10) || 0), 0);
   const remaining = totalGuests - assignedSum;
 
   summaryEl.classList.remove('hidden');
 
-  // El botón "Agregar otro menú" aparece si faltan personas y quedan opciones de menú libres
+  // El botón "Agregar otro menú" aparece si hay más de 1 persona y quedan opciones de menú libres
   if (addContainer) {
-    if (assignedSum < totalGuests && menuRows.length < MENU_OPTIONS.length) {
+    if (totalGuests > 1 && menuRows.length < Math.min(totalGuests, MENU_OPTIONS.length)) {
       addContainer.classList.remove('hidden');
     } else {
       addContainer.classList.add('hidden');
@@ -110,18 +151,18 @@ function updateMenuValidation() {
   // Estado del resumen visual y mensajes de error
   if (assignedSum === totalGuests) {
     summaryEl.textContent = `✓ ${totalGuests} de ${totalGuests} menús`;
-    summaryEl.className = 'font-sans text-[11px] font-medium text-sage';
+    summaryEl.className = 'font-sans text-[11px] font-medium text-sagedark';
     errorMsg.classList.add('hidden');
     errorText.textContent = '';
   } else if (assignedSum > totalGuests) {
     const excess = assignedSum - totalGuests;
     summaryEl.textContent = `(${assignedSum} de ${totalGuests} menús)`;
-    summaryEl.className = 'font-sans text-[11px] font-medium text-terra font-semibold';
+    summaryEl.className = 'font-sans text-[11px] font-semibold text-terradark';
     errorMsg.classList.remove('hidden');
     errorText.textContent = `Asignaste ${assignedSum} menús en total para ${totalGuests} personas (${excess} de más). Por favor ajustá las cantidades para poder enviar tu respuesta.`;
   } else {
     summaryEl.textContent = `(Faltan ${remaining} de ${totalGuests})`;
-    summaryEl.className = 'font-sans text-[11px] font-medium text-clay/90';
+    summaryEl.className = 'font-sans text-[11px] font-medium text-terradark';
     errorMsg.classList.add('hidden');
     errorText.textContent = '';
   }
@@ -132,15 +173,27 @@ function renderMenuRows() {
   if (!container) return;
 
   const totalGuests = getTotalGuests();
-  const isMultiPerson = totalGuests > 1;
+  const maxAllowedRows = Math.max(1, Math.min(totalGuests, MENU_OPTIONS.length));
+
+  // Recortar automáticamente filas extra si baja la cantidad de invitados
+  if (menuRows.length > maxAllowedRows) {
+    menuRows = menuRows.slice(0, maxAllowedRows);
+  }
 
   if (menuRows.length === 0) {
     menuRows.push({ id: ++menuRowIdCounter, value: 'normal', count: Math.max(1, totalGuests) });
   }
 
+  // Cuando hay una única fila de menú, sincronizar automáticamente su cantidad con el total de invitados
+  if (menuRows.length === 1) {
+    menuRows[0].count = Math.max(1, totalGuests);
+  }
+
+  const showQtyAndRemove = totalGuests > 1 || menuRows.length > 1;
+
   container.replaceChildren();
 
-  menuRows.forEach((row) => {
+  menuRows.forEach((row, index) => {
     const rowEl = document.createElement('div');
     rowEl.className = 'menu-row flex items-center gap-2 animate-dropdown';
     rowEl.dataset.rowId = row.id;
@@ -150,6 +203,9 @@ function renderMenuRows() {
     selectWrapper.className = 'flex-1';
 
     const select = document.createElement('select');
+    select.id = `menu-type-${row.id}`;
+    select.name = `menu-type-${row.id}`;
+    select.setAttribute('aria-label', `Tipo de menú (preferencia ${index + 1})`);
     select.className = 'input-boho menu-type-select w-full bg-white cursor-pointer h-[48px]';
     select.required = true;
 
@@ -182,21 +238,24 @@ function renderMenuRows() {
     selectWrapper.appendChild(select);
     rowEl.appendChild(selectWrapper);
 
-    // Si es más de 1 persona, selector de cantidad
-    if (isMultiPerson) {
+    // Si es más de 1 persona (o hay múltiples filas), mostrar selector de cantidad y botón de quitar
+    if (showQtyAndRemove) {
       const qtyWrapper = document.createElement('div');
       qtyWrapper.className = 'w-[74px] shrink-0';
 
       const qtyInput = document.createElement('input');
       qtyInput.type = 'number';
+      qtyInput.id = `menu-qty-${row.id}`;
+      qtyInput.name = `menu-qty-${row.id}`;
+      qtyInput.setAttribute('aria-label', `Cantidad de personas para preferencia ${index + 1}`);
       qtyInput.className = 'input-boho menu-qty-input text-center h-[48px] px-2 font-medium';
       qtyInput.min = '1';
-      qtyInput.max = String(totalGuests);
-      qtyInput.value = row.count || '1';
+      qtyInput.max = String(Math.max(1, totalGuests));
+      qtyInput.value = String(row.count || 1);
       qtyInput.required = true;
 
       qtyInput.addEventListener('input', (e) => {
-        row.count = parseInt(e.target.value) || 0;
+        row.count = parseInt(e.target.value, 10) || 0;
         updateMenuValidation();
       });
 
@@ -207,10 +266,11 @@ function renderMenuRows() {
       if (menuRows.length > 1) {
         const btnRemove = document.createElement('button');
         btnRemove.type = 'button';
-        btnRemove.className = 'btn-remove-menu shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-clay/70 hover:text-terradark hover:bg-sand/30 transition-colors';
+        btnRemove.className = 'btn-remove-menu shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-terradark hover:bg-sand/40 transition-colors';
         btnRemove.title = 'Eliminar este menú';
+        btnRemove.setAttribute('aria-label', `Eliminar preferencia de menú ${index + 1}`);
         btnRemove.innerHTML = `
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -235,11 +295,14 @@ const btnAddMenu = document.getElementById('btn-add-menu');
 if (btnAddMenu) {
   btnAddMenu.addEventListener('click', () => {
     const totalGuests = getTotalGuests();
-    const assignedSum = menuRows.reduce((sum, r) => sum + (parseInt(r.count) || 0), 0);
     const takenValues = menuRows.map(r => r.value);
     const nextFree = MENU_OPTIONS.find(opt => !takenValues.includes(opt.value));
 
-    if (nextFree) {
+    if (nextFree && menuRows.length < Math.min(totalGuests, MENU_OPTIONS.length)) {
+      // Si había 1 sola fila con el total de invitados, descontamos 1 para que la suma siga coincidiendo con totalGuests
+      if (menuRows.length === 1 && menuRows[0].count > 1) {
+        menuRows[0].count -= 1;
+      }
       menuRows.push({
         id: ++menuRowIdCounter,
         value: nextFree.value,
@@ -257,6 +320,15 @@ if (attendanceRadios.length > 0) {
   attendanceRadios.forEach(radio => {
     radio.addEventListener('change', (e) => {
       if (e.target.value === 'yes') {
+        const adultsEl = document.getElementById('adults-count');
+        const kidsEl = document.getElementById('kids-count');
+        const currentAdults = parseInt(adultsEl?.value, 10) || 0;
+        const currentKids = parseInt(kidsEl?.value, 10) || 0;
+
+        if (currentAdults === 0 && currentKids === 0 && adultsEl) {
+          adultsEl.value = '1';
+        }
+
         if (rsvpDetails) rsvpDetails.classList.remove('hidden');
         if (typeof updateTotal === 'function') updateTotal();
         renderMenuRows();
@@ -281,8 +353,8 @@ if (rsvpForm) {
     
     const asisteVal = document.querySelector('input[name="attendance"]:checked')?.value;
     const asiste = asisteVal === 'yes' ? 'Sí' : 'No';
-    const mayores = parseInt(document.getElementById('adults-count')?.value) || 0;
-    const menores = parseInt(document.getElementById('kids-count')?.value) || 0;
+    const mayores = parseInt(document.getElementById('adults-count')?.value, 10) || 0;
+    const menores = parseInt(document.getElementById('kids-count')?.value, 10) || 0;
     const total = (mayores * PRICE_ADULT) + (menores * PRICE_CHILD);
 
     // Validación de asistencia
@@ -293,23 +365,21 @@ if (rsvpForm) {
         return;
       }
 
-      if (totalGuests > 1) {
-        const assignedSum = menuRows.reduce((sum, r) => sum + (parseInt(r.count) || 0), 0);
-        if (assignedSum !== totalGuests) {
-          const errorMsg = document.getElementById('menu-error-message');
-          const errorText = document.getElementById('menu-error-text');
-          if (errorMsg && errorText) {
-            errorMsg.classList.remove('hidden');
-            if (assignedSum > totalGuests) {
-              errorText.textContent = `Asignaste ${assignedSum} menús en total para ${totalGuests} personas (${assignedSum - totalGuests} de más). Ajustá las cantidades para poder enviar tu respuesta.`;
-            } else {
-              errorText.textContent = `Indicaste que asisten ${totalGuests} personas pero solo asignaste ${assignedSum} menús (faltan ${totalGuests - assignedSum}). Ajustá las cantidades o agregá otra preferencia para continuar.`;
-            }
-            errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const assignedSum = menuRows.reduce((sum, r) => sum + (parseInt(r.count, 10) || 0), 0);
+      if (assignedSum !== totalGuests) {
+        const errorMsg = document.getElementById('menu-error-message');
+        const errorText = document.getElementById('menu-error-text');
+        if (errorMsg && errorText) {
+          errorMsg.classList.remove('hidden');
+          if (assignedSum > totalGuests) {
+            errorText.textContent = `Asignaste ${assignedSum} menús en total para ${totalGuests} personas (${assignedSum - totalGuests} de más). Ajustá las cantidades para poder enviar tu respuesta.`;
+          } else {
+            errorText.textContent = `Indicaste que asisten ${totalGuests} personas pero solo asignaste ${assignedSum} menús (faltan ${totalGuests - assignedSum}). Ajustá las cantidades o agregá otra preferencia para continuar.`;
           }
-          showToast('Verificá los menús', `La cantidad de menús (${assignedSum}) debe coincidir con las personas (${totalGuests}).`, 'error');
-          return;
+          errorMsg.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'center' });
         }
+        showToast('Verificá los menús', `La cantidad de menús (${assignedSum}) debe coincidir con las personas (${totalGuests}).`, 'error');
+        return;
       }
     }
 
@@ -323,7 +393,7 @@ if (rsvpForm) {
     if (asisteVal === 'yes') {
       const totalGuests = mayores + menores;
       menuRows.forEach(r => {
-        const count = totalGuests > 1 ? (parseInt(r.count) || 0) : 1;
+        const count = menuRows.length === 1 ? totalGuests : (parseInt(r.count, 10) || 0);
         if (r.value in menuCounts) menuCounts[r.value] += count;
       });
     }
@@ -347,18 +417,27 @@ if (rsvpForm) {
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxprt3uP2Psq6DfIo0K9gdoiqQW33SD4CeFLqvnqkLkjKsWGoI7MUPpUpfw6mjrGdw/exec';
 
     try {
-      await fetch(SCRIPT_URL, {
+      const response = await fetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify(payload)
       });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (!result || result.status !== 'success') {
+        throw new Error(result?.message || 'La planilla no pudo registrar la confirmación.');
+      }
       
       if (asisteVal === 'no') {
         showToast('¡Qué pena!', 'Gracias por avisar.');
       } else {
         showToast('¡Respuesta enviada!', 'Te esperamos.');
         
-        // Lanzar confetti si asiste
-        if (typeof confetti === 'function') {
+        // Lanzar confetti si asiste y no tiene movimiento reducido activado
+        if (typeof confetti === 'function' && !reducedMotionQuery.matches) {
           confetti({
             particleCount: 120,
             spread: 70,
@@ -389,7 +468,7 @@ if (rsvpForm) {
           
           // Smooth scroll to transfer section and trigger animation
           setTimeout(() => {
-            transferSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            transferSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
             transferSection.classList.remove('opacity-0', 'translate-y-10');
             transferSection.classList.add('opacity-100', 'translate-y-0');
           }, 100);
@@ -401,7 +480,7 @@ if (rsvpForm) {
         }
       }
     } catch (error) {
-      showToast('Hubo un error al enviar.', 'Por favor, intenta nuevamente.', 'error');
+      showToast('No se pudo guardar tu respuesta', 'Por favor verificá tu conexión e intentá enviar de nuevo.', 'error');
       console.error('Error enviando RSVP:', error);
     } finally {
       if (btnSubmit) {
@@ -484,7 +563,7 @@ function triggerButtonFeedback(btn, successLabel) {
   const originalContent = btn.innerHTML;
   btn.classList.add('btn-copied');
   btn.innerHTML = `
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span>${successLabel}</span>
@@ -573,8 +652,8 @@ function updateTotal() {
     return;
   }
   
-  const adults = parseInt(adultsInput.value) || 0;
-  const kids = parseInt(kidsInput.value) || 0;
+  const adults = parseInt(adultsInput.value, 10) || 0;
+  const kids = parseInt(kidsInput.value, 10) || 0;
   
   const total = (adults * PRICE_ADULT) + (kids * PRICE_CHILD);
   
@@ -594,4 +673,3 @@ if (adultsInput && kidsInput) {
   adultsInput.addEventListener('input', updateTotal);
   kidsInput.addEventListener('input', updateTotal);
 }
-
