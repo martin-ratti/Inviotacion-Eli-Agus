@@ -1,3 +1,9 @@
+// Configuración editable (mantener PRICE_ADULT / PRICE_CHILD sincronizados con apps-script/Code.gs)
+const PRICE_ADULT = 35000;
+const PRICE_CHILD = 15000;
+const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
+const RSVP_FETCH_TIMEOUT_MS = 15000;
+
 // Preferencia de movimiento reducido del sistema
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -62,13 +68,12 @@ function updateCountdown() {
 countdownInterval = setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// Feedback háptico global para todos los botones del sitio al tocarlos
-document.querySelectorAll('.btn-boho, .btn-outline').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (navigator.vibrate) {
-      try { navigator.vibrate(25); } catch (_) {}
-    }
-  });
+// Feedback háptico global por delegación para botones estáticos y dinámicos
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('.btn-boho, .btn-outline');
+  if (btn && navigator.vibrate) {
+    try { navigator.vibrate(25); } catch (_) {}
+  }
 });
 
 // Observador para animaciones al hacer scroll (Fade-in)
@@ -93,10 +98,84 @@ document.querySelectorAll('.fade-in').forEach((el) => {
   }
 });
 
+// Helpers para persistencia local y sección de transferencia
+function readStoredConfirmation() {
+  try {
+    const raw = localStorage.getItem(RSVP_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveStoredConfirmation(data) {
+  try {
+    localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(data));
+  } catch (_) {}
+}
+
+function revealTransferSection({ total = 0, scroll = true } = {}) {
+  const transferSection = document.getElementById('transfer-section');
+  const btnShowTransfer = document.getElementById('btn-show-transfer');
+  const paymentAmountEl = document.getElementById('payment-total-amount');
+  const paymentSecEl = document.getElementById('payment-total-section');
+
+  if (!transferSection) return;
+
+  transferSection.classList.remove('hidden');
+
+  if (paymentAmountEl && paymentSecEl) {
+    if (Number(total) > 0) {
+      paymentAmountEl.textContent = `$ ${Number(total).toLocaleString('es-AR')}`;
+      paymentSecEl.classList.remove('hidden');
+    } else {
+      paymentSecEl.classList.add('hidden');
+    }
+  }
+
+  if (btnShowTransfer) {
+    btnShowTransfer.setAttribute('aria-expanded', 'true');
+  }
+
+  if (scroll) {
+    setTimeout(() => {
+      transferSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
+      transferSection.classList.remove('opacity-0', 'translate-y-10');
+      transferSection.classList.add('opacity-100', 'translate-y-0');
+    }, 100);
+  } else {
+    transferSection.classList.remove('opacity-0', 'translate-y-10');
+    transferSection.classList.add('opacity-100', 'translate-y-0');
+  }
+}
+
+function createTimeoutSignal(ms) {
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+    return { signal: AbortSignal.timeout(ms), cleanup: () => {} };
+  }
+  const controller = new AbortController();
+  const timerId = setTimeout(() => {
+    controller.abort(new DOMException('Timeout', 'TimeoutError'));
+  }, ms);
+  return {
+    signal: controller.signal,
+    cleanup: () => clearTimeout(timerId),
+  };
+}
+
 // Manejo del Formulario de RSVP
 const rsvpForm = document.getElementById('rsvp-form');
+const guestNameInput = document.getElementById('guest-name');
 const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
 const rsvpDetails = document.getElementById('rsvp-details');
+
+if (guestNameInput) {
+  guestNameInput.addEventListener('input', () => {
+    guestNameInput.removeAttribute('aria-invalid');
+  });
+}
 
 // Opciones disponibles de menú
 const MENU_OPTIONS = [
@@ -111,11 +190,18 @@ let menuRowIdCounter = 1;
 let menuRows = [
   { id: 1, value: 'normal', count: 1 }
 ];
+let renderedStructureKey = '';
 
 function getTotalGuests() {
   const adults = parseInt(document.getElementById('adults-count')?.value, 10) || 0;
   const kids = parseInt(document.getElementById('kids-count')?.value, 10) || 0;
   return adults + kids;
+}
+
+function hasAnyGuestInputValue() {
+  const adultsRaw = document.getElementById('adults-count')?.value.trim() ?? '';
+  const kidsRaw = document.getElementById('kids-count')?.value.trim() ?? '';
+  return adultsRaw !== '' || kidsRaw !== '';
 }
 
 function updateMenuValidation() {
@@ -168,15 +254,39 @@ function updateMenuValidation() {
   }
 }
 
-function renderMenuRows() {
+function syncSelectOptions(select, row) {
+  const selectedInOtherRows = menuRows
+    .filter(r => r.id !== row.id)
+    .map(r => r.value);
+
+  if (selectedInOtherRows.includes(row.value)) {
+    const firstFree = MENU_OPTIONS.find(opt => !selectedInOtherRows.includes(opt.value));
+    if (firstFree) row.value = firstFree.value;
+  }
+
+  const allowedOptions = MENU_OPTIONS.filter(
+    opt => opt.value === row.value || !selectedInOtherRows.includes(opt.value)
+  );
+
+  select.replaceChildren();
+  allowedOptions.forEach(opt => {
+    const option = document.createElement('option');
+    option.value = opt.value;
+    option.textContent = opt.label;
+    if (opt.value === row.value) option.selected = true;
+    select.appendChild(option);
+  });
+}
+
+function renderMenuRows({ pruneRows = false } = {}) {
   const container = document.getElementById('menu-rows-container');
   if (!container) return;
 
   const totalGuests = getTotalGuests();
   const maxAllowedRows = Math.max(1, Math.min(totalGuests, MENU_OPTIONS.length));
 
-  // Recortar automáticamente filas extra si baja la cantidad de invitados
-  if (menuRows.length > maxAllowedRows) {
+  // Recortar filas extra solo al confirmar edición (change/blur), nunca mientras se borra un input en móvil
+  if (pruneRows && totalGuests > 0 && menuRows.length > maxAllowedRows) {
     menuRows = menuRows.slice(0, maxAllowedRows);
   }
 
@@ -184,13 +294,46 @@ function renderMenuRows() {
     menuRows.push({ id: ++menuRowIdCounter, value: 'normal', count: Math.max(1, totalGuests) });
   }
 
-  // Cuando hay una única fila de menú, sincronizar automáticamente su cantidad con el total de invitados
-  if (menuRows.length === 1) {
-    menuRows[0].count = Math.max(1, totalGuests);
+  // Cuando hay una única fila de menú y al menos 1 invitado, sincronizar su cantidad con totalGuests
+  if (menuRows.length === 1 && totalGuests > 0) {
+    menuRows[0].count = totalGuests;
   }
 
   const showQtyAndRemove = totalGuests > 1 || menuRows.length > 1;
+  const structureKey = `${showQtyAndRemove ? '1' : '0'}:${menuRows.map(r => r.id).join(',')}`;
 
+  // Actualización in-place cuando la estructura de filas no cambió (conserva foco y scroll)
+  if (structureKey === renderedStructureKey && container.children.length === menuRows.length) {
+    menuRows.forEach((row, index) => {
+      const rowEl = container.children[index];
+      const select = rowEl?.querySelector('.menu-type-select');
+      if (select) {
+        select.setAttribute('aria-label', `Tipo de menú (preferencia ${index + 1})`);
+        syncSelectOptions(select, row);
+      }
+
+      if (showQtyAndRemove) {
+        const qtyInput = rowEl?.querySelector('.menu-qty-input');
+        if (qtyInput) {
+          qtyInput.setAttribute('aria-label', `Cantidad de personas para preferencia ${index + 1}`);
+          qtyInput.max = String(Math.max(1, totalGuests));
+          if (document.activeElement !== qtyInput) {
+            qtyInput.value = row.count === '' ? '' : String(row.count);
+          }
+        }
+        const btnRemove = rowEl?.querySelector('.btn-remove-menu');
+        if (btnRemove) {
+          btnRemove.setAttribute('aria-label', `Eliminar preferencia de menú ${index + 1}`);
+        }
+      }
+    });
+
+    updateMenuValidation();
+    return;
+  }
+
+  const activeId = document.activeElement?.id || '';
+  renderedStructureKey = structureKey;
   container.replaceChildren();
 
   menuRows.forEach((row, index) => {
@@ -209,26 +352,7 @@ function renderMenuRows() {
     select.className = 'input-boho menu-type-select w-full bg-white cursor-pointer h-[48px]';
     select.required = true;
 
-    // Opciones seleccionadas en OTRAS filas
-    const selectedInOtherRows = menuRows
-      .filter(r => r.id !== row.id)
-      .map(r => r.value);
-
-    // Si el valor actual está tomado por otra fila, reasignar a la primera libre
-    if (selectedInOtherRows.includes(row.value)) {
-      const firstFree = MENU_OPTIONS.find(opt => !selectedInOtherRows.includes(opt.value));
-      if (firstFree) row.value = firstFree.value;
-    }
-
-    MENU_OPTIONS.forEach(opt => {
-      if (opt.value === row.value || !selectedInOtherRows.includes(opt.value)) {
-        const option = document.createElement('option');
-        option.value = opt.value;
-        option.textContent = opt.label;
-        if (opt.value === row.value) option.selected = true;
-        select.appendChild(option);
-      }
-    });
+    syncSelectOptions(select, row);
 
     select.addEventListener('change', (e) => {
       row.value = e.target.value;
@@ -245,17 +369,19 @@ function renderMenuRows() {
 
       const qtyInput = document.createElement('input');
       qtyInput.type = 'number';
+      qtyInput.inputMode = 'numeric';
       qtyInput.id = `menu-qty-${row.id}`;
       qtyInput.name = `menu-qty-${row.id}`;
       qtyInput.setAttribute('aria-label', `Cantidad de personas para preferencia ${index + 1}`);
       qtyInput.className = 'input-boho menu-qty-input text-center h-[48px] px-2 font-medium';
       qtyInput.min = '1';
       qtyInput.max = String(Math.max(1, totalGuests));
-      qtyInput.value = String(row.count || 1);
+      qtyInput.value = row.count === '' ? '' : String(row.count);
       qtyInput.required = true;
 
       qtyInput.addEventListener('input', (e) => {
-        row.count = parseInt(e.target.value, 10) || 0;
+        const rawVal = e.target.value.trim();
+        row.count = rawVal === '' ? '' : Math.max(0, parseInt(rawVal, 10) || 0);
         updateMenuValidation();
       });
 
@@ -288,6 +414,13 @@ function renderMenuRows() {
     container.appendChild(rowEl);
   });
 
+  if (activeId) {
+    const focusTarget = document.getElementById(activeId);
+    if (focusTarget && typeof focusTarget.focus === 'function') {
+      focusTarget.focus({ preventScroll: true });
+    }
+  }
+
   updateMenuValidation();
 }
 
@@ -300,8 +433,8 @@ if (btnAddMenu) {
 
     if (nextFree && menuRows.length < Math.min(totalGuests, MENU_OPTIONS.length)) {
       // Si había 1 sola fila con el total de invitados, descontamos 1 para que la suma siga coincidiendo con totalGuests
-      if (menuRows.length === 1 && menuRows[0].count > 1) {
-        menuRows[0].count -= 1;
+      if (menuRows.length === 1 && (parseInt(menuRows[0].count, 10) || 0) > 1) {
+        menuRows[0].count = (parseInt(menuRows[0].count, 10) || 1) - 1;
       }
       menuRows.push({
         id: ++menuRowIdCounter,
@@ -329,13 +462,20 @@ if (attendanceRadios.length > 0) {
           adultsEl.value = '1';
         }
 
-        if (rsvpDetails) rsvpDetails.classList.remove('hidden');
-        if (typeof updateTotal === 'function') updateTotal();
-        renderMenuRows();
+        if (rsvpDetails) {
+          rsvpDetails.disabled = false;
+          rsvpDetails.classList.remove('hidden');
+        }
+        updateTotal({ pruneRows: false });
       } else {
-        if (rsvpDetails) rsvpDetails.classList.add('hidden');
-        const paymentTotalSection = document.getElementById('payment-total-section');
-        if (paymentTotalSection) paymentTotalSection.classList.add('hidden');
+        if (rsvpDetails) {
+          rsvpDetails.classList.add('hidden');
+          rsvpDetails.disabled = true;
+        }
+        const transferSection = document.getElementById('transfer-section');
+        if (paymentTotalSection && transferSection?.classList.contains('hidden')) {
+          paymentTotalSection.classList.add('hidden');
+        }
       }
     });
   });
@@ -344,13 +484,20 @@ if (attendanceRadios.length > 0) {
 if (rsvpForm) {
   rsvpForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    
+
     const btnSubmit = document.getElementById('btn-submit-rsvp');
     const originalText = btnSubmit ? btnSubmit.textContent : 'Enviar respuesta';
-    
-    const nombreInput = document.getElementById('guest-name')?.value.trim();
-    const nombre = nombreInput ? nombreInput : '-';
-    
+
+    const nombreInput = guestNameInput?.value.trim() || '';
+    if (!nombreInput) {
+      if (guestNameInput) {
+        guestNameInput.setAttribute('aria-invalid', 'true');
+        guestNameInput.focus();
+      }
+      showToast('Ingresá tu nombre', 'Por favor completá tu nombre y apellido.', 'error');
+      return;
+    }
+
     const asisteVal = document.querySelector('input[name="attendance"]:checked')?.value;
     const asiste = asisteVal === 'yes' ? 'Sí' : 'No';
     const mayores = parseInt(document.getElementById('adults-count')?.value, 10) || 0;
@@ -362,6 +509,11 @@ if (rsvpForm) {
       const totalGuests = mayores + menores;
       if (totalGuests < 1) {
         showToast('Indicá la cantidad', 'Seleccioná al menos 1 persona (mayores o menores).', 'error');
+        return;
+      }
+
+      if (menuRows.length > 1 && menuRows.some(r => (parseInt(r.count, 10) || 0) < 1)) {
+        showToast('Revisá los menús', 'Cada preferencia de menú debe tener al menos 1 persona asignada.', 'error');
         return;
       }
 
@@ -387,7 +539,7 @@ if (rsvpForm) {
       btnSubmit.textContent = 'Enviando...';
       btnSubmit.disabled = true;
     }
-    
+
     const menuCounts = { normal: 0, celiaco: 0, vegetariano: 0, vegano: 0 };
 
     if (asisteVal === 'yes') {
@@ -397,12 +549,12 @@ if (rsvpForm) {
         if (r.value in menuCounts) menuCounts[r.value] += count;
       });
     }
-    
+
     const aclaracionesInput = document.getElementById('rsvp-notes')?.value.trim();
     const aclaraciones = aclaracionesInput ? aclaracionesInput : '-';
-    
+
     const payload = {
-      nombre,
+      nombre: nombreInput,
       asiste,
       mayores: asisteVal === 'yes' ? mayores : 0,
       menores: asisteVal === 'yes' ? menores : 0,
@@ -415,11 +567,13 @@ if (rsvpForm) {
     };
 
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxprt3uP2Psq6DfIo0K9gdoiqQW33SD4CeFLqvnqkLkjKsWGoI7MUPpUpfw6mjrGdw/exec';
+    const { signal, cleanup } = createTimeoutSignal(RSVP_FETCH_TIMEOUT_MS);
 
     try {
       const response = await fetch(SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal,
       });
 
       if (!response.ok) {
@@ -430,59 +584,58 @@ if (rsvpForm) {
       if (!result || result.status !== 'success') {
         throw new Error(result?.message || 'La planilla no pudo registrar la confirmación.');
       }
-      
+
       if (asisteVal === 'no') {
         showToast('¡Qué pena!', 'Gracias por avisar.');
       } else {
         showToast('¡Respuesta enviada!', 'Te esperamos.');
-        
+
         // Lanzar confetti si asiste y no tiene movimiento reducido activado
         if (typeof confetti === 'function' && !reducedMotionQuery.matches) {
           confetti({
             particleCount: 120,
             spread: 70,
             origin: { y: 0.6 },
-            colors: ['#9caa8b', '#cfd7c4', '#c97a51', '#e4c4ad'] 
+            colors: ['#9caa8b', '#cfd7c4', '#c97a51', '#e4c4ad']
           });
         }
       }
-      
-      const finalTotal = total; // Guardamos el total antes de resetear
-      
+
+      const finalTotal = total;
+
       rsvpForm.reset();
       menuRows = [{ id: ++menuRowIdCounter, value: 'normal', count: 1 }];
+      renderedStructureKey = '';
       renderMenuRows();
-      
-      if (rsvpDetails) rsvpDetails.classList.add('hidden');
-      
+
+      if (rsvpDetails) {
+        rsvpDetails.classList.add('hidden');
+        rsvpDetails.disabled = true;
+      }
+
       const transferSection = document.getElementById('transfer-section');
       if (asisteVal === 'yes' && finalTotal > 0) {
-        if (transferSection) {
-          transferSection.classList.remove('hidden');
-          
-          // Update the amount explicitly for the final view
-          const paymentAmountEl = document.getElementById('payment-total-amount');
-          const paymentSecEl = document.getElementById('payment-total-section');
-          if (paymentAmountEl) paymentAmountEl.textContent = `$ ${finalTotal.toLocaleString('es-AR')}`;
-          if (paymentSecEl) paymentSecEl.classList.remove('hidden');
-          
-          // Smooth scroll to transfer section and trigger animation
-          setTimeout(() => {
-            transferSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? 'auto' : 'smooth', block: 'start' });
-            transferSection.classList.remove('opacity-0', 'translate-y-10');
-            transferSection.classList.add('opacity-100', 'translate-y-0');
-          }, 100);
-        }
-      } else {
-        if (transferSection) {
-          transferSection.classList.add('hidden', 'opacity-0', 'translate-y-10');
-          transferSection.classList.remove('opacity-100', 'translate-y-0');
-        }
+        saveStoredConfirmation({
+          confirmed: true,
+          total: finalTotal,
+          timestamp: Date.now()
+        });
+        revealTransferSection({ total: finalTotal, scroll: true });
+      } else if (transferSection) {
+        transferSection.classList.add('hidden', 'opacity-0', 'translate-y-10');
+        transferSection.classList.remove('opacity-100', 'translate-y-0');
+        const btnShowTransfer = document.getElementById('btn-show-transfer');
+        if (btnShowTransfer) btnShowTransfer.setAttribute('aria-expanded', 'false');
       }
     } catch (error) {
-      showToast('No se pudo guardar tu respuesta', 'Por favor verificá tu conexión e intentá enviar de nuevo.', 'error');
+      if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
+        showToast('La solicitud tardó demasiado', 'Verificá tu conexión e intentá enviar de nuevo.', 'error');
+      } else {
+        showToast('No se pudo guardar tu respuesta', 'Por favor verificá tu conexión e intentá enviar de nuevo.', 'error');
+      }
       console.error('Error enviando RSVP:', error);
     } finally {
+      cleanup();
       if (btnSubmit) {
         btnSubmit.textContent = originalText;
         btnSubmit.disabled = false;
@@ -491,15 +644,30 @@ if (rsvpForm) {
   });
 }
 
+// Acceso directo a datos bancarios para quienes ya confirmaron
+const btnShowTransfer = document.getElementById('btn-show-transfer');
+if (btnShowTransfer) {
+  btnShowTransfer.addEventListener('click', () => {
+    const saved = readStoredConfirmation();
+    const isAttending = document.querySelector('input[name="attendance"]:checked')?.value === 'yes';
+    const currentTotal = isAttending
+      ? ((parseInt(document.getElementById('adults-count')?.value, 10) || 0) * PRICE_ADULT) +
+        ((parseInt(document.getElementById('kids-count')?.value, 10) || 0) * PRICE_CHILD)
+      : 0;
+    const totalToShow = saved?.total > 0 ? saved.total : currentTotal;
+
+    revealTransferSection({ total: totalToShow, scroll: true });
+  });
+}
+
 // Función para mostrar el toast estandarizado
 function showToast(title, subtitle = '', type = 'success') {
   const toast = document.getElementById('toast-success');
   const toastTitle = document.getElementById('toast-title');
   const toastSubtitle = document.getElementById('toast-subtitle');
-  const toastMsg = document.getElementById('toast-message');
   const iconSuccess = document.getElementById('toast-icon-success');
   const iconError = document.getElementById('toast-icon-error');
-  
+
   if (!toast) return;
 
   let mainTitle = title;
@@ -525,9 +693,6 @@ function showToast(title, subtitle = '', type = 'success') {
       toastSubtitle.textContent = '';
       toastSubtitle.classList.add('hidden');
     }
-  }
-  if (toastMsg) {
-    toastMsg.textContent = subText ? `${mainTitle} ${subText}` : (mainTitle || '');
   }
 
   // Manejo de iconos según el tipo (éxito o error)
@@ -585,17 +750,20 @@ function copyToClipboard(text, toastTitle, toastSubtitle, btn, successBtnLabel =
     showToast(toastTitle, toastSubtitle);
     if (btn) triggerButtonFeedback(btn, successBtnLabel);
   };
+  const onError = () => {
+    showToast('No se pudo copiar', 'Podés seleccionarlo y copiarlo manualmente.', 'error');
+  };
 
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text)
       .then(onSuccess)
-      .catch(() => fallbackCopy(text, onSuccess));
+      .catch(() => fallbackCopy(text, onSuccess, onError));
   } else {
-    fallbackCopy(text, onSuccess);
+    fallbackCopy(text, onSuccess, onError);
   }
 }
 
-function fallbackCopy(text, callback) {
+function fallbackCopy(text, onSuccess, onError) {
   const textarea = document.createElement('textarea');
   textarea.value = text;
   textarea.style.position = 'fixed';
@@ -604,12 +772,18 @@ function fallbackCopy(text, callback) {
   textarea.focus();
   textarea.select();
   try {
-    document.execCommand('copy');
-    if (callback) callback();
+    const copied = document.execCommand('copy');
+    if (copied) {
+      if (onSuccess) onSuccess();
+    } else if (onError) {
+      onError();
+    }
   } catch (err) {
     console.error('Error al copiar: ', err);
+    if (onError) onError();
+  } finally {
+    document.body.removeChild(textarea);
   }
-  document.body.removeChild(textarea);
 }
 
 if (copyAliasBtn) {
@@ -629,9 +803,6 @@ if (copyCvuBtn) {
 }
 
 // Lógica de Precios y Total
-const PRICE_ADULT = 35000; // Valor placeholder
-const PRICE_CHILD = 15000; // Valor placeholder
-
 const priceAdultDisplay = document.getElementById('price-adult-display');
 const priceChildDisplay = document.getElementById('price-child-display');
 const adultsInput = document.getElementById('adults-count');
@@ -643,33 +814,50 @@ const paymentTotalAmount = document.getElementById('payment-total-amount');
 if (priceAdultDisplay) priceAdultDisplay.textContent = `$ ${PRICE_ADULT.toLocaleString('es-AR')}`;
 if (priceChildDisplay) priceChildDisplay.textContent = `$ ${PRICE_CHILD.toLocaleString('es-AR')}`;
 
-function updateTotal() {
+function updateTotal({ pruneRows = false } = {}) {
   if (!adultsInput || !kidsInput || !paymentTotalAmount) return;
 
   const isAttending = document.querySelector('input[name="attendance"]:checked')?.value === 'yes';
   if (!isAttending) {
-    if (paymentTotalSection) paymentTotalSection.classList.add('hidden');
+    const transferSection = document.getElementById('transfer-section');
+    if (paymentTotalSection && transferSection?.classList.contains('hidden')) {
+      paymentTotalSection.classList.add('hidden');
+    }
     return;
   }
-  
+
   const adults = parseInt(adultsInput.value, 10) || 0;
   const kids = parseInt(kidsInput.value, 10) || 0;
-  
   const total = (adults * PRICE_ADULT) + (kids * PRICE_CHILD);
-  
+
   if (total > 0) {
     paymentTotalAmount.textContent = `$ ${total.toLocaleString('es-AR')}`;
-    paymentTotalSection.classList.remove('hidden');
-  } else {
+    if (paymentTotalSection) paymentTotalSection.classList.remove('hidden');
+  } else if (paymentTotalSection) {
     paymentTotalSection.classList.add('hidden');
   }
 
-  if (typeof renderMenuRows === 'function') {
-    renderMenuRows();
-  }
+  renderMenuRows({ pruneRows });
 }
 
 if (adultsInput && kidsInput) {
-  adultsInput.addEventListener('input', updateTotal);
-  kidsInput.addEventListener('input', updateTotal);
+  adultsInput.addEventListener('input', () => updateTotal({ pruneRows: false }));
+  kidsInput.addEventListener('input', () => updateTotal({ pruneRows: false }));
+
+  const handleGuestCommit = () => {
+    updateTotal({ pruneRows: hasAnyGuestInputValue() && getTotalGuests() > 0 });
+  };
+  adultsInput.addEventListener('change', handleGuestCommit);
+  kidsInput.addEventListener('change', handleGuestCommit);
+  adultsInput.addEventListener('blur', handleGuestCommit);
+  kidsInput.addEventListener('blur', handleGuestCommit);
+}
+
+// Restaurar visibilidad de datos bancarios si el invitado ya había confirmado anteriormente
+const storedConfirmation = readStoredConfirmation();
+if (storedConfirmation?.confirmed) {
+  revealTransferSection({
+    total: storedConfirmation.total || 0,
+    scroll: false,
+  });
 }

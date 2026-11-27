@@ -7,8 +7,8 @@ Todas las respuestas de los invitados se guardan automáticamente en una planill
 
 ### ¿Cómo funciona la integración?
 1. Cuando un invitado completa el formulario, la web envía los datos a una URL de **Google Apps Script**.
-2. El script (`doPost`) recibe los datos en formato JSON, calcula la fecha actual de Argentina, y añade una nueva fila al Excel (`appendRow`).
-3. El código de Google Apps Script incluye una lógica (usando `insertCheckboxes()`) para que, al agregar la nueva fila, se inserte automáticamente una **casilla de verificación** en la columna "Pagado" (Columna J).
+2. El script (`doPost`) recibe los datos en formato JSON, calcula la fecha actual de Argentina, y añade una nueva fila a la planilla (`appendRow`).
+3. El código de Google Apps Script incluye una lógica (usando `insertCheckboxes()`) para que, cuando el invitado confirma que asiste (`"Sí"`), se inserte automáticamente una **casilla de verificación** en la columna "Pagado" (**Columna L**).
 
 *URL del script que recibe los datos (POST):* `https://script.google.com/macros/s/AKfycbxprt3uP2Psq6DfIo0K9gdoiqQW33SD4CeFLqvnqkLkjKsWGoI7MUPpUpfw6mjrGdw/exec`
 
@@ -16,9 +16,9 @@ Todas las respuestas de los invitados se guardan automáticamente en una planill
 * **Animaciones Escalonadas:** Efectos visuales de tipo cascada utilizando clases como `delay-100` y `delay-200` junto con un `IntersectionObserver` que detecta cuando el usuario hace scroll.
 * **Agenda Integrada:** Botón directo para agendar la fecha en Google Calendar.
 * **Calculadora de Costos:** Calcula internamente el costo de la tarjeta según la cantidad de invitados:
-  * Tarjeta Mayor: `$35.000` (Variable `PRICE_ADULT` modificable en `main.js`)
-  * Tarjeta Menor: `$15.000` (Variable `PRICE_CHILD` modificable en `main.js`)
-* **Flujo de Pagos (UX):** La sección con los datos bancarios y el alias está **oculta por defecto**. Recién cuando el usuario confirma su asistencia y le da a enviar, la página suelta confetti 🎉, revela el panel de transferencia con el total exacto a pagar, y desliza la pantalla hacia esa sección suavemente.
+  * Tarjeta Mayor: `$35.000` (Variable `PRICE_ADULT` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
+  * Tarjeta Menor: `$15.000` (Variable `PRICE_CHILD` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
+* **Flujo de Pagos (UX):** La sección con los datos bancarios (Alias/CVU) se revela automáticamente con confetti 🎉 al confirmar asistencia y queda recordada en `localStorage`. También incluye un acceso directo *"¿Ya confirmaste? Ver datos de transferencia"* para volver a consultarlos sin re-enviar el formulario.
 
 ## 🛠️ Tecnologías utilizadas
 * **Frontend**: HTML5, Vanilla JavaScript.
@@ -34,7 +34,7 @@ Para levantar el proyecto en tu computadora y hacer modificaciones:
 pnpm install
 ```
 
-2. Levantar el servidor de desarrollo (suele abrirse en `localhost:5173` o el puerto que asigne Vite):
+2. Levantar el servidor de desarrollo (se abre en `http://localhost:3000` según `vite.config.js`):
 ```bash
 pnpm run dev
 ```

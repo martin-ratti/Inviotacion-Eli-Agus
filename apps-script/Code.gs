@@ -68,9 +68,11 @@ function doPost(e) {
     // Inserta los datos en la nueva fila
     sheet.appendRow(rowData);
 
-    // --- CASILLA DE PAGADO (columna L = 12) ---
-    const lastRow = sheet.getLastRow();
-    sheet.getRange(lastRow, 12).insertCheckboxes();
+    // --- CASILLA DE PAGADO (columna L = 12, solo si asiste) ---
+    if (asisteStr === "Sí") {
+      const lastRow = sheet.getLastRow();
+      sheet.getRange(lastRow, 12).insertCheckboxes();
+    }
     // ------------------------------------------
 
     return ContentService.createTextOutput(JSON.stringify({ "status": "success" }))
