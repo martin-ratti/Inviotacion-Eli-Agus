@@ -220,6 +220,210 @@
       radial-gradient(circle at 30% 30%, rgba(255, 250, 243, 0.6), transparent 60%);
   }
 
+  /* Editorial brown band (Mockups 2 & 3) */
+  .bg-editorial-brown {
+    background: linear-gradient(180deg, #855842 0%, #7d523d 55%, #724935 100%);
+    border-top: 1px solid rgba(245, 239, 230, 0.22);
+    border-bottom: 1px solid rgba(245, 239, 230, 0.22);
+  }
+
+  /* Hero photo scrims (keep center luminous for the couple) */
+  .hero-photo-scrim-top {
+    background: linear-gradient(
+      to bottom,
+      rgba(35, 27, 21, 0.58) 0%,
+      rgba(35, 27, 21, 0.32) 45%,
+      rgba(35, 27, 21, 0) 100%
+    );
+  }
+
+  .hero-photo-scrim-bottom {
+    background: linear-gradient(
+      to top,
+      rgba(27, 21, 16, 0.78) 0%,
+      rgba(27, 21, 16, 0.48) 52%,
+      rgba(27, 21, 16, 0) 100%
+    );
+  }
+
+  .hero-text-shadow {
+    text-shadow: 0 2px 18px rgba(24, 18, 13, 0.48);
+  }
+
+  .hero-count-box {
+    background: rgba(35, 27, 21, 0.45);
+    border: 1px solid rgba(245, 239, 230, 0.26);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Carousels */
+  .carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Horizontal scroll-snap carousel with peek (Mockup 1) */
+  .carousel-peek-track {
+    --slide-w: min(74vw, 320px);
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: calc((100% - var(--slide-w)) / 2);
+    padding-top: 8px;
+    padding-bottom: 18px;
+  }
+
+  .carousel-peek-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-peek-slide {
+    flex: 0 0 var(--slide-w);
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(192, 133, 102, 0.25);
+    background: rgba(235, 225, 209, 0.45);
+    transform: scale(0.93);
+    opacity: 0.72;
+    box-shadow: 0 12px 28px -12px rgba(59, 52, 45, 0.25);
+    transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+  }
+
+  .carousel-peek-slide.is-active {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 20px 38px -14px rgba(59, 52, 45, 0.38);
+    cursor: default;
+  }
+
+  #card-carousel .carousel-dot {
+    background: rgba(156, 104, 79, 0.28);
+  }
+
+  #card-carousel .carousel-dot.is-active {
+    background: #9c684f;
+  }
+
+  #card-carousel .carousel-dot:focus-visible {
+    outline-color: #9c684f;
+  }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    will-change: opacity;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+
+  .carousel-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(35, 27, 21, 0.38);
+    border: 1px solid rgba(245, 239, 230, 0.32);
+    color: #fffaf3;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .carousel-arrow:hover {
+    background: rgba(35, 27, 21, 0.58);
+    border-color: rgba(245, 239, 230, 0.55);
+  }
+
+  .carousel-arrow:active {
+    transform: scale(0.93);
+  }
+
+  .carousel-arrow:focus-visible {
+    outline: 2px solid #fffaf3;
+    outline-offset: 2px;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(245, 239, 230, 0.45);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .carousel-dot.is-active {
+    width: 20px;
+    background: #fffaf3;
+  }
+
+  .carousel-dot:focus-visible {
+    outline: 2px solid #fffaf3;
+    outline-offset: 2px;
+  }
+
+  /* Floating mockup switcher */
+  .mockup-switcher-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(245, 239, 230, 0.76);
+    background: transparent;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mockup-switcher-btn:hover {
+    color: #fffaf3;
+    background: rgba(245, 239, 230, 0.1);
+  }
+
+  .mockup-switcher-btn[aria-selected="true"] {
+    background: #f5efe6;
+    color: #3b342d;
+    border-color: rgba(192, 133, 102, 0.35);
+    box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  .mockup-switcher-btn:focus-visible {
+    outline: 2px solid #e4c4ad;
+    outline-offset: 2px;
+  }
+
   @media (max-width: 1023px) {
     .count-box {
       background: rgba(255, 255, 255, 0.9) !important;
@@ -230,6 +434,23 @@
       backdrop-filter: none !important;
     }
   }
+}
+
+/* Mockup variant visibility rules (outside @layer so they override Tailwind display utilities) */
+body:not([data-mockup="1"]) .only-m1 {
+  display: none !important;
+}
+body:not([data-mockup="2"]) .only-m2 {
+  display: none !important;
+}
+body:not([data-mockup="3"]) .only-m3 {
+  display: none !important;
+}
+body[data-mockup="1"] .only-m2-m3 {
+  display: none !important;
+}
+body[data-mockup="2"] .only-m1-m3 {
+  display: none !important;
 }
 
 @keyframes expandFade {
@@ -284,5 +505,11 @@
   .btn-boho:hover,
   .btn-outline:hover {
     transform: none !important;
+  }
+  .carousel-track,
+  .carousel-peek-slide,
+  .hero-slide,
+  .carousel-dot {
+    transition: none !important;
   }
 }
