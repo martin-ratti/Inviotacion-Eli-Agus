@@ -3,6 +3,7 @@ const PRICE_ADULT = 90000;
 const PRICE_CHILD = 45000;
 const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
 const RSVP_FETCH_TIMEOUT_MS = 15000;
+const ENVELOPE_STORAGE_KEY = 'invitation_envelope_style';
 
 // Fuente única de fotos optimizadas (WebP en public/fotos/)
 const PHOTOS = [
@@ -1080,61 +1081,165 @@ function revealVisibleFadeIns() {
   });
 }
 
-// ============ SOBRE DE APERTURA INTERACTIVO ============
-function initEnvelopeOverlay({ onOpen } = {}) {
+// ============ SOBRE DE APERTURA INTERACTIVO (4 estilos) ============
+function initEnvelopeOverlay({ onOpen, onReset } = {}) {
   const overlay = document.getElementById('envelope-overlay');
-  const trigger = document.getElementById('envelope-trigger');
-  const openBtn = document.getElementById('btn-open-envelope');
+  const openTriggers = document.querySelectorAll('[data-envelope-open]');
+  const replayBtn = document.getElementById('btn-replay-envelope');
 
   if (!overlay) {
     document.body.classList.add('is-revealed');
     if (typeof onOpen === 'function') onOpen();
-    return;
+    return { reset: () => {} };
   }
 
   let isOpening = false;
   let isOpened = false;
+  let finishTimer = null;
+  let revealTimer = null;
+  let hideTimer = null;
 
-  document.body.classList.add('overflow-hidden');
+  const OPEN_TIMINGS = {
+    '1': { finish: 720, revealAt: 720, hideAfter: 650 },
+    '2': { finish: 820, revealAt: 820, hideAfter: 650 },
+    '3': { finish: 900, revealAt: 250, hideAfter: 250 },
+    '4': { finish: 800, revealAt: 0, hideAfter: 200 },
+  };
 
-  function finishOpen() {
+  function clearTimers() {
+    if (finishTimer) { clearTimeout(finishTimer); finishTimer = null; }
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+  }
+
+  function finishOpen(hideAfter = 650) {
     isOpening = false;
     isOpened = true;
     overlay.classList.add('is-opened');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('overflow-hidden');
     document.body.classList.add('is-revealed');
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (replayBtn) replayBtn.classList.remove('hidden');
     if (typeof onOpen === 'function') onOpen();
-    setTimeout(() => {
+    hideTimer = setTimeout(() => {
       overlay.classList.add('hidden');
-    }, reducedMotionQuery.matches ? 0 : 650);
+    }, reducedMotionQuery.matches ? 0 : hideAfter);
   }
 
   function openEnvelope() {
     if (isOpening || isOpened) return;
     isOpening = true;
+    clearTimers();
+
+    const style = document.body.dataset.envelope || '1';
+    const timing = OPEN_TIMINGS[style] || OPEN_TIMINGS['1'];
+
     overlay.classList.add('is-opening');
+
     if (reducedMotionQuery.matches) {
-      finishOpen();
+      finishOpen(0);
       return;
     }
-    setTimeout(finishOpen, 720);
+
+    if (timing.revealAt === 0) {
+      document.body.classList.remove('overflow-hidden');
+      document.body.classList.add('is-revealed');
+      if (typeof onOpen === 'function') onOpen();
+    } else if (timing.revealAt < timing.finish) {
+      revealTimer = setTimeout(() => {
+        document.body.classList.remove('overflow-hidden');
+        document.body.classList.add('is-revealed');
+        if (typeof onOpen === 'function') onOpen();
+      }, timing.revealAt);
+    }
+
+    finishTimer = setTimeout(() => finishOpen(timing.hideAfter), timing.finish);
   }
 
-  if (trigger) {
-    trigger.addEventListener('click', openEnvelope);
-    trigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openEnvelope();
-      }
+  function reset() {
+    clearTimers();
+    isOpening = false;
+    isOpened = false;
+    overlay.classList.remove('hidden', 'is-opening', 'is-opened');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.remove('is-revealed');
+    document.body.classList.add('overflow-hidden');
+    if (replayBtn) replayBtn.classList.add('hidden');
+    if (typeof onReset === 'function') onReset();
+  }
+
+  openTriggers.forEach((el) => {
+    el.addEventListener('click', openEnvelope);
+    if (el.tagName !== 'BUTTON') {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+    }
+  });
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      reset();
     });
   }
 
-  if (openBtn) {
-    openBtn.addEventListener('click', openEnvelope);
+  document.body.classList.add('overflow-hidden');
+
+  return { reset };
+}
+
+function initEnvelopeSwitcher(envelopeController) {
+  const validStyles = new Set(['1', '2', '3', '4']);
+  const buttons = document.querySelectorAll('[data-set-envelope]');
+
+  function setStyle(rawId, { resetOverlay = false } = {}) {
+    const id = validStyles.has(String(rawId)) ? String(rawId) : '1';
+    document.body.dataset.envelope = id;
+
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.setEnvelope === id));
+    });
+
+    try {
+      localStorage.setItem(ENVELOPE_STORAGE_KEY, id);
+    } catch (_) {}
+
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('sobre', id);
+      window.history.replaceState({}, '', url);
+    } catch (_) {}
+
+    if (resetOverlay) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      envelopeController.reset();
+    }
   }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setStyle(btn.dataset.setEnvelope, { resetOverlay: true });
+    });
+  });
+
+  let initial = '1';
+  try {
+    const fromQuery = new URLSearchParams(window.location.search).get('sobre');
+    if (fromQuery && validStyles.has(fromQuery)) {
+      initial = fromQuery;
+    } else {
+      const fromStorage = localStorage.getItem(ENVELOPE_STORAGE_KEY);
+      if (fromStorage && validStyles.has(fromStorage)) {
+        initial = fromStorage;
+      }
+    }
+  } catch (_) {}
+
+  setStyle(initial, { resetOverlay: false });
 }
 
 const heroCarousel = initHeroCarousel({
@@ -1143,9 +1248,14 @@ const heroCarousel = initHeroCarousel({
   autoplayEnabled: false,
 });
 
-initEnvelopeOverlay({
+const envelopeController = initEnvelopeOverlay({
   onOpen: () => {
     requestAnimationFrame(revealVisibleFadeIns);
     if (heroCarousel) heroCarousel.startAutoplay();
   },
+  onReset: () => {
+    if (heroCarousel) heroCarousel.stopAutoplay();
+  },
 });
+
+initEnvelopeSwitcher(envelopeController);

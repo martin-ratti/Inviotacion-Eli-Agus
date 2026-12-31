@@ -37,7 +37,7 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 
-<body class="paper">
+<body class="paper" data-envelope="1">
 
   <!-- Floating petals -->
   <div id="petals-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
@@ -93,7 +93,7 @@
       <div class="flex-1 w-full pointer-events-none" aria-hidden="true"></div>
 
       <!-- Zona inferior: Fecha, lugar, dots y desliza -->
-      <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-7 sm:pb-10 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
+      <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-16 sm:pb-20 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
         <div>
           <p class="font-serif italic text-cream/90 text-sm sm:text-base mb-0.5">Sábado</p>
           <p class="font-serif text-lg sm:text-2xl tracking-[0.2em] sm:tracking-[0.28em] whitespace-nowrap text-[#fffaf3] uppercase">06 · Marzo · 2027</p>
@@ -137,12 +137,11 @@
           </svg>
         </div>
 
-        <p class="font-sans text-[11px] tracking-[0.45em] text-sand/90 uppercase mb-4 fade-in">Nosotros</p>
-        <p class="font-sans text-base sm:text-lg leading-relaxed text-[#fffaf3]/95 max-w-md mx-auto fade-in delay-100">
-          Después de años juntos, queremos celebrar nuestro amor rodeados de las personas que más queremos. Y vos sos una de ellas.
-        </p>
+        <h2 class="font-serif italic text-2xl sm:text-3xl text-sand leading-snug mb-5 fade-in">
+          El comienzo de nuestro para siempre
+        </h2>
 
-        <div class="flex items-center justify-center gap-3 max-w-[160px] mx-auto my-6 opacity-70" aria-hidden="true">
+        <div class="flex items-center justify-center gap-3 max-w-[160px] mx-auto mb-6 opacity-70" aria-hidden="true">
           <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-sand/80"></span>
           <svg width="14" height="14" viewBox="0 0 22 22">
             <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#ebe1d1" />
@@ -150,8 +149,8 @@
           <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-sand/80"></span>
         </div>
 
-        <p class="font-serif italic text-lg sm:text-xl text-sand fade-in delay-200">
-          "El comienzo de nuestro para siempre"
+        <p class="font-sans text-base sm:text-lg leading-relaxed text-[#fffaf3]/95 max-w-md mx-auto fade-in delay-100">
+          Después de años juntos, queremos celebrar nuestro amor rodeados de las personas que más queremos. Y vos sos una de ellas.
         </p>
       </div>
     </section>
@@ -520,7 +519,7 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="relative z-10 px-6 py-16 text-center">
+  <footer class="relative z-10 px-6 pt-16 pb-24 text-center">
     <div class="opacity-70 mb-6" aria-hidden="true">
       <svg width="80" height="40" viewBox="0 0 80 40" class="mx-auto">
         <g fill="none" stroke="#9caa8b" stroke-width="1" stroke-linecap="round">
@@ -536,69 +535,147 @@
     <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-10">Eliana &amp; Agustín · 2027</p>
   </footer>
 
-  <!-- Pantalla de apertura con sobre interactivo -->
-  <div id="envelope-overlay"
-    class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 pb-8 text-center">
-    <div class="opacity-75 mb-4" aria-hidden="true">
-      <svg width="88" height="36" viewBox="0 0 120 50" class="mx-auto">
-        <g fill="none" stroke="#9caa8b" stroke-width="1.2" stroke-linecap="round">
-          <path d="M60 45 Q 55 25, 40 10" />
-          <path d="M60 45 Q 65 25, 80 10" />
-          <path d="M60 45 Q 50 30, 30 20" />
-          <path d="M60 45 Q 70 30, 90 20" />
-          <path d="M60 45 L 60 5" />
-        </g>
-        <g fill="#c08566" opacity="0.65">
-          <circle cx="40" cy="10" r="1.5" />
-          <circle cx="80" cy="10" r="1.5" />
-          <circle cx="30" cy="20" r="1.5" />
-          <circle cx="90" cy="20" r="1.5" />
-          <circle cx="60" cy="5" r="1.5" />
-        </g>
-      </svg>
+  <!-- Botón discreto (solo ícono) para volver a la pantalla del sobre -->
+  <button type="button" id="btn-replay-envelope" aria-label="Volver a ver el sobre" title="Ver sobre"
+    class="hidden fixed top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-ink/30 hover:bg-ink/55 text-cream/80 hover:text-cream backdrop-blur-sm border border-cream/20 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </svg>
+  </button>
+
+  <!-- Pantalla de apertura con 4 estilos seleccionables -->
+  <div id="envelope-overlay" class="fixed inset-0 z-40 overflow-hidden">
+
+    <!-- Vistas 1 (Clásico) y 2 (Tarjeta): Sobre crema con sello de lacre -->
+    <div class="env-view-envelope w-full h-full flex flex-col items-center justify-center px-6 pb-20 text-center">
+      <div class="opacity-75 mb-4" aria-hidden="true">
+        <svg width="88" height="36" viewBox="0 0 120 50" class="mx-auto">
+          <g fill="none" stroke="#9caa8b" stroke-width="1.2" stroke-linecap="round">
+            <path d="M60 45 Q 55 25, 40 10" />
+            <path d="M60 45 Q 65 25, 80 10" />
+            <path d="M60 45 Q 50 30, 30 20" />
+            <path d="M60 45 Q 70 30, 90 20" />
+            <path d="M60 45 L 60 5" />
+          </g>
+          <g fill="#c08566" opacity="0.65">
+            <circle cx="40" cy="10" r="1.5" />
+            <circle cx="80" cy="10" r="1.5" />
+            <circle cx="30" cy="20" r="1.5" />
+            <circle cx="90" cy="20" r="1.5" />
+            <circle cx="60" cy="5" r="1.5" />
+          </g>
+        </svg>
+      </div>
+      <p class="font-sans text-[11px] tracking-[0.4em] text-terradark uppercase mb-9">Tenés una invitación especial</p>
+
+      <div class="envelope-stage">
+        <div id="envelope-trigger" data-envelope-open role="button" tabindex="0"
+          aria-label="Abrir invitación de Eliana y Agustín" class="envelope-body mx-auto">
+          <!-- Tarjetón interior -->
+          <div class="envelope-letter" aria-hidden="true">
+            <p class="font-sans text-[9px] tracking-[0.35em] text-terradark uppercase mb-1.5">Nos Casamos</p>
+            <p class="font-serif text-xl sm:text-2xl text-terradark leading-tight">Eliana &amp; Agustín</p>
+            <p class="font-sans text-[10px] tracking-[0.25em] text-ink/65 uppercase mt-2">06 · 03 · 2027</p>
+          </div>
+
+          <!-- Bolsillo frontal con pliegues -->
+          <svg viewBox="0 0 300 200" preserveAspectRatio="none" class="envelope-pocket" aria-hidden="true">
+            <polygon points="0,0 150,108 0,200" fill="#ece0ce" />
+            <polygon points="300,0 150,108 300,200" fill="#e6d8c4" />
+            <polygon points="0,200 150,94 300,200" fill="#f3ebde" />
+            <polyline points="0,0 150,108 300,0" fill="none" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
+            <polyline points="0,200 150,94 300,200" fill="none" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
+          </svg>
+
+          <!-- Solapa superior animada -->
+          <svg viewBox="0 0 300 116" preserveAspectRatio="none" class="envelope-flap" aria-hidden="true">
+            <polygon points="0,0 300,0 150,114" fill="#f5ede0" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
+          </svg>
+
+          <!-- Sello de lacre terracota -->
+          <div class="envelope-seal" aria-hidden="true">
+            <span class="relative z-10">E&amp;A</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-9">
+        <p class="font-serif text-2xl sm:text-3xl text-terradark">Eliana &amp; Agustín</p>
+        <p class="font-sans text-[11px] tracking-[0.3em] text-ink/70 uppercase mt-1.5">06 · Marzo · 2027</p>
+      </div>
+
+      <button type="button" id="btn-open-envelope" data-envelope-open class="btn-boho mt-6 justify-center">
+        Abrir invitación
+      </button>
     </div>
-    <p class="font-sans text-[11px] tracking-[0.4em] text-terradark uppercase mb-9">Tenés una invitación especial</p>
 
-    <div class="envelope-stage">
-      <div id="envelope-trigger" role="button" tabindex="0" aria-label="Abrir invitación de Eliana y Agustín"
-        class="envelope-body mx-auto">
-        <!-- Tarjetón interior -->
-        <div class="envelope-letter" aria-hidden="true">
-          <p class="font-sans text-[9px] tracking-[0.35em] text-terradark uppercase mb-1.5">Nos Casamos</p>
-          <p class="font-serif text-xl sm:text-2xl text-terradark leading-tight">Eliana &amp; Agustín</p>
-          <p class="font-sans text-[10px] tracking-[0.25em] text-ink/65 uppercase mt-2">06 · 03 · 2027</p>
-        </div>
+    <!-- Vista 3 (Cortina): Dos puertas de papel que se abren revelando la foto -->
+    <div class="env-view-curtain relative w-full h-full">
+      <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+      <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+      <div class="curtain-center relative z-[2] w-full h-full flex flex-col items-center justify-center px-6 pb-20 text-center">
+        <p class="font-sans text-[11px] tracking-[0.42em] text-terradark uppercase mb-3">Nos Casamos</p>
+        <p class="font-serif text-3xl sm:text-4xl text-terradark mb-10">Eliana &amp; Agustín</p>
 
-        <!-- Bolsillo frontal con pliegues -->
-        <svg viewBox="0 0 300 200" preserveAspectRatio="none" class="envelope-pocket" aria-hidden="true">
-          <polygon points="0,0 150,108 0,200" fill="#ece0ce" />
-          <polygon points="300,0 150,108 300,200" fill="#e6d8c4" />
-          <polygon points="0,200 150,94 300,200" fill="#f3ebde" />
-          <polyline points="0,0 150,108 300,0" fill="none" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
-          <polyline points="0,200 150,94 300,200" fill="none" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
-        </svg>
-
-        <!-- Solapa superior animada -->
-        <svg viewBox="0 0 300 116" preserveAspectRatio="none" class="envelope-flap" aria-hidden="true">
-          <polygon points="0,0 300,0 150,114" fill="#f5ede0" stroke="rgba(156,104,79,0.22)" stroke-width="1" />
-        </svg>
-
-        <!-- Sello de lacre terracota -->
-        <div class="envelope-seal" aria-hidden="true">
+        <button type="button" data-envelope-open aria-label="Abrir invitación de Eliana y Agustín"
+          class="envelope-seal-btn">
           <span class="relative z-10">E&amp;A</span>
-        </div>
+        </button>
+
+        <p class="font-sans text-[11px] tracking-[0.3em] text-ink/70 uppercase mt-10">06 · Marzo · 2027</p>
+        <button type="button" data-envelope-open
+          class="mt-4 font-serif italic text-sm text-terradark underline underline-offset-4 hover:text-ink transition-colors cursor-pointer">
+          Tocar para abrir
+        </button>
       </div>
     </div>
 
-    <div class="mt-9">
-      <p class="font-serif text-2xl sm:text-3xl text-terradark">Eliana &amp; Agustín</p>
-      <p class="font-sans text-[11px] tracking-[0.3em] text-ink/70 uppercase mt-1.5">06 · Marzo · 2027</p>
-    </div>
+    <!-- Vista 4 (Velo): Papel vegetal translúcido con cintas y sello lacre -->
+    <div class="env-view-vellum relative w-full h-full">
+      <div class="vellum-backdrop absolute inset-0" aria-hidden="true"></div>
+      <div class="vellum-content relative z-[2] w-full h-full flex flex-col items-center justify-center px-6 pb-20 text-center">
+        <span class="vellum-ribbon-h" aria-hidden="true"></span>
+        <span class="vellum-ribbon-v" aria-hidden="true"></span>
 
-    <button type="button" id="btn-open-envelope" class="btn-boho mt-6 justify-center">
-      Abrir invitación
-    </button>
+        <div class="relative z-10 flex flex-col items-center">
+          <p class="font-sans text-[11px] tracking-[0.42em] text-terradark uppercase mb-3">Tenés una invitación</p>
+          <p class="font-serif text-3xl sm:text-4xl text-terradark mb-10">Eliana &amp; Agustín</p>
+
+          <button type="button" data-envelope-open aria-label="Abrir invitación de Eliana y Agustín"
+            class="envelope-seal-btn">
+            <span class="relative z-10">E&amp;A</span>
+          </button>
+
+          <p class="font-sans text-[11px] tracking-[0.3em] text-ink/75 uppercase mt-10">06 · Marzo · 2027</p>
+          <button type="button" data-envelope-open class="btn-boho mt-5 justify-center">
+            Abrir invitación
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Selector flotante de animaciones de sobre (temporal para elegir) -->
+  <nav id="envelope-switcher" aria-label="Selector de animación de sobre"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[45] max-w-[calc(100vw-16px)]">
+    <div role="tablist" aria-label="Estilos de apertura"
+      class="flex items-center gap-0.5 sm:gap-1 bg-ink/90 backdrop-blur-md border border-cream/15 shadow-2xl rounded-full p-1 sm:p-1.5 overflow-x-auto">
+      <button type="button" role="tab" aria-selected="true" data-set-envelope="1" class="envelope-switcher-btn">
+        1 · Clásico
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-envelope="2" class="envelope-switcher-btn">
+        2 · Tarjeta
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-envelope="3" class="envelope-switcher-btn">
+        3 · Cortina
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-envelope="4" class="envelope-switcher-btn">
+        4 · Velo
+      </button>
+    </div>
+  </nav>
 
   <!-- Toast Notification -->
   <div id="toast-success" role="status" aria-live="polite" aria-atomic="true"
