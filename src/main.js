@@ -383,7 +383,7 @@ function renderMenuRows({ pruneRows = false } = {}) {
     select.id = `menu-type-${row.id}`;
     select.name = `menu-type-${row.id}`;
     select.setAttribute('aria-label', `Tipo de menú (preferencia ${index + 1})`);
-    select.className = 'input-boho menu-type-select w-full bg-white cursor-pointer h-[48px]';
+    select.className = 'input-boho menu-type-select w-full cursor-pointer h-[48px]';
     select.required = true;
 
     syncSelectOptions(select, row);

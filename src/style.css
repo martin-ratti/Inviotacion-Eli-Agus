@@ -213,6 +213,11 @@
     padding-right: 44px;
   }
 
+  select.input-boho option {
+    background-color: #f5efe6;
+    color: #3b342d;
+  }
+
   /* Editorial brown band */
   .bg-editorial-brown {
     background: linear-gradient(180deg, #855842 0%, #7d523d 55%, #724935 100%);
