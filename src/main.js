@@ -1167,7 +1167,7 @@ initCarousel({
   lazyExceptInitial: false,
 });
 
-// ============ SOBRE INTERACTIVO (Mockup 5 · Prueba) ============
+// ============ SOBRE INTERACTIVO (Mockup 4 · Prueba) ============
 function initEnvelopeOverlay({ onOpen } = {}) {
   const overlay = document.getElementById('envelope-overlay');
   const trigger = document.getElementById('envelope-trigger');
@@ -1201,7 +1201,7 @@ function initEnvelopeOverlay({ onOpen } = {}) {
   }
 
   function openEnvelope() {
-    if (isOpening || isOpened || document.body.dataset.mockup !== '5') return;
+    if (isOpening || isOpened || document.body.dataset.mockup !== '4') return;
     isOpening = true;
     if (reducedMotionQuery.matches) {
       overlay.classList.add('is-opening');
@@ -1256,9 +1256,9 @@ function initEnvelopeOverlay({ onOpen } = {}) {
   return { reset, deactivate };
 }
 
-// ============ SELECTOR DE MOCKUPS (1 / 2 / 3 / 4 / 5) ============
+// ============ SELECTOR DE MOCKUPS (1 / 2 / 3 / 4) ============
 function initMockupSwitcher() {
-  const validMockups = new Set(['1', '2', '3', '4', '5']);
+  const validMockups = new Set(['1', '2', '3', '4']);
   const buttons = document.querySelectorAll('[data-set-mockup]');
   const heroClassic = document.getElementById('hero-classic');
   const heroPhoto = document.getElementById('hero-photo');
@@ -1285,10 +1285,16 @@ function initMockupSwitcher() {
     onOpen: () => requestAnimationFrame(revealVisibleFadeIns),
   });
 
+  function normalizeMockupId(rawId) {
+    const str = String(rawId ?? '');
+    if (str === '5') return '4';
+    return validMockups.has(str) ? str : '1';
+  }
+
   function setMockup(rawId, { scrollTop = false } = {}) {
-    const id = validMockups.has(String(rawId)) ? String(rawId) : '1';
+    const id = normalizeMockupId(rawId);
     document.body.dataset.mockup = id;
-    document.body.dataset.layout = (id === '4' || id === '5') ? 'fluid' : 'cards';
+    document.body.dataset.layout = id === '4' ? 'fluid' : 'cards';
 
     buttons.forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.setMockup === id));
@@ -1297,7 +1303,7 @@ function initMockupSwitcher() {
     if (heroClassic) heroClassic.setAttribute('aria-hidden', String(id !== '1'));
     if (heroPhoto) heroPhoto.setAttribute('aria-hidden', String(id === '1'));
 
-    if (id === '5') {
+    if (id === '4') {
       envelopeController.reset();
     } else {
       envelopeController.deactivate();
@@ -1316,7 +1322,7 @@ function initMockupSwitcher() {
     if (scrollTop) {
       window.scrollTo({
         top: 0,
-        behavior: id === '5' || reducedMotionQuery.matches ? 'auto' : 'smooth',
+        behavior: id === '4' || reducedMotionQuery.matches ? 'auto' : 'smooth',
       });
     }
 
@@ -1332,12 +1338,12 @@ function initMockupSwitcher() {
   let initial = '1';
   try {
     const fromQuery = new URLSearchParams(window.location.search).get('mockup');
-    if (fromQuery && validMockups.has(fromQuery)) {
-      initial = fromQuery;
+    if (fromQuery === '5' || (fromQuery && validMockups.has(fromQuery))) {
+      initial = normalizeMockupId(fromQuery);
     } else {
       const fromStorage = localStorage.getItem(MOCKUP_STORAGE_KEY);
-      if (fromStorage && validMockups.has(fromStorage)) {
-        initial = fromStorage;
+      if (fromStorage === '5' || (fromStorage && validMockups.has(fromStorage))) {
+        initial = normalizeMockupId(fromStorage);
       }
     }
   } catch (_) {}

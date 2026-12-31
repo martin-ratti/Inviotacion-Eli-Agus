@@ -392,12 +392,12 @@
 
   /* Floating mockup switcher */
   .mockup-switcher-btn {
-    padding: 6px 8px;
+    padding: 7px 9px;
     border-radius: 999px;
     font-family: 'Lato', sans-serif;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
     color: rgba(245, 239, 230, 0.76);
     background: transparent;
     border: 1px solid transparent;
@@ -454,7 +454,7 @@ body:not([data-mockup="2"]) .only-m2 {
 body:not([data-mockup="3"]) .only-m3 {
   display: none !important;
 }
-body:not([data-mockup="5"]) .only-m5 {
+body:not([data-mockup="4"]) .only-m4 {
   display: none !important;
 }
 body:not([data-layout="fluid"]) .only-fluid {
@@ -471,7 +471,7 @@ body[data-mockup="2"] .only-bottom-cd {
   display: none !important;
 }
 
-/* Fluid editorial layout (Mockups 4 & 5) */
+/* Fluid editorial layout (Mockup 4 · Prueba) */
 body[data-layout="fluid"] .hero-slide img {
   transform: scale(1) translate3d(0, 0, 0);
   transition: transform 0s linear 1s;
@@ -614,7 +614,7 @@ body[data-layout="fluid"] .section-transfer .card-boho {
   backdrop-filter: none !important;
 }
 
-/* Interactive envelope opening overlay (Mockup 5) */
+/* Interactive envelope opening overlay (Mockup 4 · Prueba) */
 #envelope-overlay {
   background-color: #f2eadf;
   background-image:

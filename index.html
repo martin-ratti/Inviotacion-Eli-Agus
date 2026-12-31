@@ -125,7 +125,7 @@
       </div>
     </section>
 
-    <!-- ============ 1B. HERO FOTO FULL-BLEED (Mockups 2, 3, 4 y 5) ============ -->
+    <!-- ============ 1B. HERO FOTO FULL-BLEED (Mockups 2, 3 y 4) ============ -->
     <section id="hero-photo" aria-hidden="true"
       class="only-photo-hero relative h-[100svh] min-h-[600px] flex flex-col items-center justify-between text-center overflow-hidden bg-ink">
 
@@ -166,7 +166,7 @@
       <!-- Zona central abierta para lucir la foto -->
       <div class="flex-1 w-full pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Zona inferior: Fecha/lugar (M3/M4/M5), contador (M2), dots y desliza -->
+      <!-- Zona inferior: Fecha/lugar (M3/M4), contador (M2), dots y desliza -->
       <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-20 sm:pb-24 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
         <div class="only-hero-date">
           <p class="font-serif italic text-cream/90 text-sm sm:text-base mb-0.5">Sábado</p>
@@ -257,7 +257,7 @@
       </div>
     </section>
 
-    <!-- ============ 2B. BANDA EDITORIAL MARRÓN (Mockups 2, 3, 4 y 5) ============ -->
+    <!-- ============ 2B. BANDA EDITORIAL MARRÓN (Mockups 2, 3 y 4) ============ -->
     <section id="historia-editorial" class="only-photo-hero relative bg-editorial-brown text-[#fffaf3] px-6 py-16 sm:py-20 text-center">
       <div class="max-w-lg mx-auto">
         <div class="opacity-85 mb-5 fade-in" aria-hidden="true">
@@ -478,7 +478,7 @@
       </div>
     </section>
 
-    <!-- ============ 3C. DRESS CODE FLUIDO (Mockups 4 y 5: sin card, unido por líneas) ============ -->
+    <!-- ============ 3C. DRESS CODE FLUIDO (Mockup 4 · Prueba: sin card, unido por líneas) ============ -->
     <section class="only-fluid relative px-6 pt-4 pb-12 text-center fade-in">
       <div class="editorial-hairline mb-8" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 22 22">
@@ -499,7 +499,7 @@
       </p>
     </section>
 
-    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1, 3, 4 y 5) ============ -->
+    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1, 3 y 4) ============ -->
     <section class="only-bottom-cd section-countdown relative px-6 py-12 text-center fade-in">
       <div class="only-fluid editorial-hairline mb-8" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 22 22">
@@ -748,9 +748,9 @@
     <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-10">Eliana &amp; Agustín · 2027</p>
   </footer>
 
-  <!-- Pantalla de apertura con sobre interactivo (solo Mockup 5) -->
+  <!-- Pantalla de apertura con sobre interactivo (solo Mockup 4 · Prueba) -->
   <div id="envelope-overlay"
-    class="only-m5 fixed inset-0 z-[35] flex flex-col items-center justify-center px-6 pb-20 text-center">
+    class="only-m4 fixed inset-0 z-[35] flex flex-col items-center justify-center px-6 pb-20 text-center">
     <div class="opacity-75 mb-4" aria-hidden="true">
       <svg width="88" height="36" viewBox="0 0 120 50" class="mx-auto">
         <g fill="none" stroke="#9caa8b" stroke-width="1.2" stroke-linecap="round">
@@ -812,9 +812,9 @@
     </button>
   </div>
 
-  <!-- Botón discreto para volver a ver el sobre (solo Mockup 5, después de abrir) -->
+  <!-- Botón discreto para volver a ver el sobre (solo Mockup 4 · Prueba, después de abrir) -->
   <button type="button" id="btn-replay-envelope" aria-label="Volver a ver el sobre"
-    class="only-m5 hidden fixed top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/55 backdrop-blur-md border border-cream/25 text-cream font-sans text-[11px] tracking-wider hover:bg-ink/75 transition-colors cursor-pointer">
+    class="only-m4 hidden fixed top-4 right-4 z-30 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/55 backdrop-blur-md border border-cream/25 text-cream font-sans text-[11px] tracking-wider hover:bg-ink/75 transition-colors cursor-pointer">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -825,23 +825,20 @@
 
   <!-- Selector flotante de Mockups -->
   <nav id="mockup-switcher" aria-label="Selector de diseño"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-12px)]">
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-16px)]">
     <div role="tablist" aria-label="Variantes de diseño"
       class="flex items-center gap-0.5 sm:gap-1 bg-ink/90 backdrop-blur-md border border-cream/15 shadow-2xl rounded-full p-1 sm:p-1.5 overflow-x-auto">
       <button type="button" role="tab" aria-selected="true" data-set-mockup="1" class="mockup-switcher-btn">
         1 · Actual
       </button>
       <button type="button" role="tab" aria-selected="false" data-set-mockup="2" class="mockup-switcher-btn">
-        2 · +Cont.
+        2 · +Contador
       </button>
       <button type="button" role="tab" aria-selected="false" data-set-mockup="3" class="mockup-switcher-btn">
         3 · Foto
       </button>
       <button type="button" role="tab" aria-selected="false" data-set-mockup="4" class="mockup-switcher-btn">
-        4 · Fluido
-      </button>
-      <button type="button" role="tab" aria-selected="false" data-set-mockup="5" class="mockup-switcher-btn">
-        5 · Prueba
+        4 · Prueba
       </button>
     </div>
   </nav>
