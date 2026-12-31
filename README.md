@@ -16,9 +16,17 @@ Todas las respuestas de los invitados se guardan automáticamente en una planill
 * **Animaciones Escalonadas:** Efectos visuales de tipo cascada utilizando clases como `delay-100` y `delay-200` junto con un `IntersectionObserver` que detecta cuando el usuario hace scroll.
 * **Agenda Integrada:** Botón directo para agendar la fecha en Google Calendar.
 * **Calculadora de Costos:** Calcula internamente el costo de la tarjeta según la cantidad de invitados:
-  * Tarjeta Mayor: `$35.000` (Variable `PRICE_ADULT` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
-  * Tarjeta Menor: `$15.000` (Variable `PRICE_CHILD` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
+  * Tarjeta Mayor (desde 13 años): `$90.000` (Variable `PRICE_ADULT` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
+  * Tarjeta Menor (de 5 a 12 años): `$45.000` (Variable `PRICE_CHILD` — mantener sincronizada en `src/main.js` y `apps-script/Code.gs`)
+  * Menores de 5 años no pagan tarjeta.
 * **Flujo de Pagos (UX):** La sección con los datos bancarios (Alias/CVU) se revela automáticamente con confetti 🎉 al confirmar asistencia y queda recordada en `localStorage`. También incluye un acceso directo *"¿Ya confirmaste? Ver datos de transferencia"* para volver a consultarlos sin re-enviar el formulario.
+
+## 📝 Pendientes / Provisionales antes de lanzar
+Buscá `TODO(provisional)` en el repositorio para ubicar rápido cada punto a revisar:
+* **Fotos (`public/fotos/` y `public/preview-wpp.jpg`):** actualmente son fotos de prueba; reemplazar por las definitivas (en `.webp` para portada y `1200×630` `.jpg` para la vista previa de WhatsApp) y ajustar `heroPos` en `src/main.js` si cambia el encuadre.
+* **Dominio y metatags (`index.html`):** actualizar `og:url`, `og:image`, `twitter:url` y `twitter:image` si cambia el dominio final (hoy `inviotacion-eli-agus.vercel.app`) y subir el query string `?v=2` → `?v=3` para invalidar la caché de WhatsApp.
+* **Datos bancarios (`index.html` y `src/main.js`):** confirmar Alias y CVU definitivos (y evaluar sumar titular/billetera).
+* **Google Apps Script (`apps-script/Code.gs`):** recordar redesplegar una *Nueva versión* cada vez que cambien `PRICE_ADULT` / `PRICE_CHILD`.
 
 ## 🛠️ Tecnologías utilizadas
 * **Frontend**: HTML5, Vanilla JavaScript.

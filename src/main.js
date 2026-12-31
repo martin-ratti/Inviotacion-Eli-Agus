@@ -4,6 +4,7 @@ const PRICE_CHILD = 45000;
 const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
 const RSVP_FETCH_TIMEOUT_MS = 15000;
 
+// TODO(provisional): Reemplazar por las fotos definitivas en public/fotos/ (mantener formato .webp y ajustar heroPos si cambia el encuadre)
 // Fuente única de fotos optimizadas (WebP en public/fotos/)
 const PHOTOS = [
   {
@@ -820,6 +821,7 @@ function fallbackCopy(text, onSuccess, onError) {
   }
 }
 
+// TODO(provisional): Mantener sincronizado con Alias/CVU definitivos en index.html
 if (copyAliasBtn) {
   copyAliasBtn.addEventListener('click', () => {
     const aliasEl = document.getElementById('account-alias');
