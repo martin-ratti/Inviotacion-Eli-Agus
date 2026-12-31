@@ -1169,7 +1169,7 @@ initCarousel({
 
 // ============ SELECTOR DE MOCKUPS (1 / 2 / 3) ============
 function initMockupSwitcher() {
-  const validMockups = new Set(['1', '2', '3']);
+  const validMockups = new Set(['1', '2', '3', '4']);
   const buttons = document.querySelectorAll('[data-set-mockup]');
   const heroClassic = document.getElementById('hero-classic');
   const heroPhoto = document.getElementById('hero-photo');

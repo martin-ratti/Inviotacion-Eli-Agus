@@ -125,9 +125,9 @@
       </div>
     </section>
 
-    <!-- ============ 1B. HERO FOTO FULL-BLEED (Mockups 2 y 3) ============ -->
+    <!-- ============ 1B. HERO FOTO FULL-BLEED (Mockups 2, 3 y 4) ============ -->
     <section id="hero-photo" aria-hidden="true"
-      class="only-m2-m3 relative h-[100svh] min-h-[600px] flex flex-col items-center justify-between text-center overflow-hidden bg-ink">
+      class="only-m2-m3-m4 relative h-[100svh] min-h-[600px] flex flex-col items-center justify-between text-center overflow-hidden bg-ink">
 
       <!-- Fondo carrusel crossfade (poblado desde src/main.js) -->
       <div data-carousel-slides class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true"></div>
@@ -166,16 +166,16 @@
       <!-- Zona central abierta para lucir la foto -->
       <div class="flex-1 w-full pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Zona inferior: Fecha, lugar, contador opcional (M2), dots y desliza -->
+      <!-- Zona inferior: Fecha/lugar (M3), contador (M2/M4), dots y desliza -->
       <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-20 sm:pb-24 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
-        <div>
+        <div class="only-m3">
           <p class="font-serif italic text-cream/90 text-sm sm:text-base mb-0.5">Sábado</p>
           <p class="font-serif text-lg sm:text-2xl tracking-[0.2em] sm:tracking-[0.28em] whitespace-nowrap text-[#fffaf3] uppercase">06 · Marzo · 2027</p>
           <p class="font-sans text-[11px] tracking-[0.3em] text-cream/90 uppercase mt-1">Arequito · Santa Fe</p>
         </div>
 
-        <!-- Contador compacto flotante (solo Mockup 2) -->
-        <div class="only-m2 w-full max-w-[320px] sm:max-w-sm">
+        <!-- Contador compacto flotante (Mockups 2 y 4) -->
+        <div class="only-m2-m4 w-full max-w-[320px] sm:max-w-sm">
           <div data-cd-grid class="grid grid-cols-4 gap-2">
             <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
               <div data-cd="days" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
@@ -257,8 +257,8 @@
       </div>
     </section>
 
-    <!-- ============ 2B. BANDA EDITORIAL MARRÓN (Mockups 2 y 3) ============ -->
-    <section id="historia-editorial" class="only-m2-m3 relative bg-editorial-brown text-[#fffaf3] px-6 py-16 sm:py-20 text-center">
+    <!-- ============ 2B. BANDA EDITORIAL MARRÓN (Mockups 2, 3 y 4) ============ -->
+    <section id="historia-editorial" class="only-m2-m3-m4 relative bg-editorial-brown text-[#fffaf3] px-6 py-16 sm:py-20 text-center">
       <div class="max-w-lg mx-auto">
         <div class="opacity-85 mb-5 fade-in" aria-hidden="true">
           <svg width="96" height="38" viewBox="0 0 120 50" class="mx-auto" xmlns="http://www.w3.org/2000/svg">
@@ -299,7 +299,7 @@
     </section>
 
     <!-- ============ 3. CUANDO Y DONDE ============ -->
-    <section class="relative px-6 py-16">
+    <section class="section-event relative px-6 py-16">
       <div class="text-center mb-12">
         <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2 fade-in">Detalles del evento</p>
         <h2 class="font-serif text-3xl text-terradark fade-in delay-100">Cuándo &amp; Dónde</h2>
@@ -426,7 +426,7 @@
             <a href="https://maps.app.goo.gl/7McUs6XsjDabVpo18" target="_blank" rel="noopener noreferrer"
               class="btn-outline w-full sm:w-auto justify-center">Ver mapa</a>
             <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+de+Eliana+y+Agust%C3%ADn&dates=20270307T000000Z/20270307T100000Z&details=¡Los+esperamos+para+festejar!&location=Sal%C3%B3n+Chico+de+9+de+Julio,+Arequito,+Santa+Fe,+Argentina"
-              target="_blank" rel="noopener noreferrer" class="only-m2 btn-boho w-full sm:w-auto justify-center">
+              target="_blank" rel="noopener noreferrer" class="only-m2-m4 btn-boho w-full sm:w-auto justify-center">
               Agendar
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -478,6 +478,27 @@
       </div>
     </section>
 
+    <!-- ============ 3C. DRESS CODE FLUIDO (Mockup 4: sin card, unido por líneas) ============ -->
+    <section class="only-m4 relative px-6 pt-4 pb-12 text-center fade-in">
+      <div class="editorial-hairline mb-8" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 22 22">
+          <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.75" />
+        </svg>
+      </div>
+      <svg width="42" height="28" viewBox="0 0 48 32" fill="none" stroke="#8c6246" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-3" aria-hidden="true">
+        <path d="M24 8a3 3 0 1 0-3-3" />
+        <path d="M24 8v3" />
+        <path d="M24 11 6 24a2.5 2.5 0 0 0 1.5 4.5h33A2.5 2.5 0 0 0 42 24L24 11Z" />
+      </svg>
+      <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-1.5">Código de vestimenta</p>
+      <h2 class="font-serif text-3xl text-terradark mb-2">Dress Code</h2>
+      <p class="font-serif text-xl text-ink mb-2">Elegante</p>
+      <p class="font-sans text-sm text-ink/80 leading-relaxed max-w-xs mx-auto">
+        Te invitamos a acompañarnos con vestimenta elegante. Reservamos el blanco para la novia.
+      </p>
+    </section>
+
     <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1 y 3) ============ -->
     <section class="only-m1-m3 relative px-6 py-12 text-center fade-in">
       <h2 class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</h2>
@@ -523,12 +544,12 @@
     </section>
 
     <!-- ============ 7. PRECIO DE LA TARJETA ============ -->
-    <section class="relative px-6 py-16 fade-in">
+    <section class="section-prices relative px-6 py-16 fade-in">
       <div class="text-center mb-8">
         <h2 class="font-serif text-3xl text-terradark">Valor de la tarjeta</h2>
       </div>
 
-      <div class="max-w-md mx-auto grid grid-cols-2 gap-4">
+      <div class="prices-grid max-w-md mx-auto grid grid-cols-2 gap-4">
         <div class="card-boho p-6 text-center">
           <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Mayores</p>
           <p id="price-adult-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ 90.000</p>
@@ -541,7 +562,7 @@
         </div>
       </div>
 
-      <div class="max-w-md mx-auto mt-4 rounded-2xl bg-sand/35 border border-terra/20 px-5 py-3.5 text-center">
+      <div class="price-note-box max-w-md mx-auto mt-4 rounded-2xl bg-sand/35 border border-terra/20 px-5 py-3.5 text-center">
         <p class="font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
           No es necesario abonar la tarjeta al confirmar tu asistencia.
         </p>
@@ -570,7 +591,7 @@
     </section>
 
     <!-- ============ 8. CONFIRMA ASISTENCIA (RSVP) ============ -->
-    <section class="relative px-6 py-16 fade-in">
+    <section class="section-rsvp relative px-6 py-16 fade-in">
       <div class="card-boho p-8 max-w-md mx-auto text-center shadow-sm">
         <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2">Confirmá tu asistencia</p>
         <h2 class="font-serif text-3xl text-terradark mb-2">¿Venís?</h2>
@@ -670,7 +691,7 @@
 
     <!-- ============ 9. DATOS DE TRANSFERENCIA (ALIAS Y CBU) ============ -->
     <section id="transfer-section"
-      class="relative px-6 py-16 text-center bg-sand/10 hidden opacity-0 transition-all duration-1000 ease-out translate-y-10">
+      class="section-transfer relative px-6 py-16 text-center bg-sand/10 hidden opacity-0 transition-all duration-1000 ease-out translate-y-10">
       <div class="divider-leaf max-w-xs mx-auto mb-6" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 22 22">
           <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
@@ -724,17 +745,20 @@
 
   <!-- Selector flotante de Mockups -->
   <nav id="mockup-switcher" aria-label="Selector de diseño"
-    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-24px)]">
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-16px)]">
     <div role="tablist" aria-label="Variantes de diseño"
-      class="flex items-center gap-1 bg-ink/90 backdrop-blur-md border border-cream/15 shadow-2xl rounded-full p-1.5 overflow-x-auto">
+      class="flex items-center gap-0.5 sm:gap-1 bg-ink/90 backdrop-blur-md border border-cream/15 shadow-2xl rounded-full p-1 sm:p-1.5 overflow-x-auto">
       <button type="button" role="tab" aria-selected="true" data-set-mockup="1" class="mockup-switcher-btn">
         1 · Actual
       </button>
       <button type="button" role="tab" aria-selected="false" data-set-mockup="2" class="mockup-switcher-btn">
-        2 · Foto + Contador
+        2 · +Contador
       </button>
       <button type="button" role="tab" aria-selected="false" data-set-mockup="3" class="mockup-switcher-btn">
         3 · Foto
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-mockup="4" class="mockup-switcher-btn">
+        4 · Fluido
       </button>
     </div>
   </nav>
