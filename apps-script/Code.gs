@@ -1,6 +1,6 @@
 const SHEET_NAME = "Hoja 1";
-const PRICE_ADULT = 35000;
-const PRICE_CHILD = 15000;
+const PRICE_ADULT = 90000;
+const PRICE_CHILD = 45000;
 
 function sanitizeForSheet(value, fallback = "-") {
   if (value === null || value === undefined) return fallback;

@@ -1,6 +1,6 @@
 // Configuración editable (mantener PRICE_ADULT / PRICE_CHILD sincronizados con apps-script/Code.gs)
-const PRICE_ADULT = 35000;
-const PRICE_CHILD = 15000;
+const PRICE_ADULT = 90000;
+const PRICE_CHILD = 45000;
 const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
 const RSVP_FETCH_TIMEOUT_MS = 15000;
 const MOCKUP_STORAGE_KEY = 'invitation_mockup_variant';
@@ -61,7 +61,7 @@ if (typeof reducedMotionQuery.addEventListener === 'function') {
 }
 
 // Configuración de la cuenta regresiva
-const targetDate = new Date('2027-03-06T20:00:00-03:00').getTime();
+const targetDate = new Date('2027-03-06T21:00:00-03:00').getTime();
 let countdownInterval = null;
 
 function updateCountdown() {
