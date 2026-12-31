@@ -1167,9 +1167,98 @@ initCarousel({
   lazyExceptInitial: false,
 });
 
-// ============ SELECTOR DE MOCKUPS (1 / 2 / 3) ============
+// ============ SOBRE INTERACTIVO (Mockup 5 · Prueba) ============
+function initEnvelopeOverlay({ onOpen } = {}) {
+  const overlay = document.getElementById('envelope-overlay');
+  const trigger = document.getElementById('envelope-trigger');
+  const openBtn = document.getElementById('btn-open-envelope');
+  const replayBtn = document.getElementById('btn-replay-envelope');
+
+  if (!overlay) {
+    return { reset: () => {}, deactivate: () => {} };
+  }
+
+  let openTimer = null;
+  let isOpening = false;
+  let isOpened = false;
+
+  function clearOpenTimer() {
+    if (openTimer) {
+      clearTimeout(openTimer);
+      openTimer = null;
+    }
+  }
+
+  function finishOpen() {
+    isOpening = false;
+    isOpened = true;
+    overlay.classList.add('is-opened');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('overflow-hidden');
+    if (replayBtn) replayBtn.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (typeof onOpen === 'function') onOpen();
+  }
+
+  function openEnvelope() {
+    if (isOpening || isOpened || document.body.dataset.mockup !== '5') return;
+    isOpening = true;
+    if (reducedMotionQuery.matches) {
+      overlay.classList.add('is-opening');
+      finishOpen();
+      return;
+    }
+    overlay.classList.add('is-opening');
+    openTimer = setTimeout(finishOpen, 720);
+  }
+
+  function reset() {
+    clearOpenTimer();
+    isOpening = false;
+    isOpened = false;
+    overlay.classList.remove('is-opening', 'is-opened');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('overflow-hidden');
+    if (replayBtn) replayBtn.classList.add('hidden');
+  }
+
+  function deactivate() {
+    clearOpenTimer();
+    isOpening = false;
+    isOpened = false;
+    overlay.classList.remove('is-opening', 'is-opened');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('overflow-hidden');
+    if (replayBtn) replayBtn.classList.add('hidden');
+  }
+
+  if (trigger) {
+    trigger.addEventListener('click', openEnvelope);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', openEnvelope);
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      reset();
+    });
+  }
+
+  return { reset, deactivate };
+}
+
+// ============ SELECTOR DE MOCKUPS (1 / 2 / 3 / 4 / 5) ============
 function initMockupSwitcher() {
-  const validMockups = new Set(['1', '2', '3', '4']);
+  const validMockups = new Set(['1', '2', '3', '4', '5']);
   const buttons = document.querySelectorAll('[data-set-mockup]');
   const heroClassic = document.getElementById('hero-classic');
   const heroPhoto = document.getElementById('hero-photo');
@@ -1192,9 +1281,14 @@ function initMockupSwitcher() {
     });
   }
 
+  const envelopeController = initEnvelopeOverlay({
+    onOpen: () => requestAnimationFrame(revealVisibleFadeIns),
+  });
+
   function setMockup(rawId, { scrollTop = false } = {}) {
     const id = validMockups.has(String(rawId)) ? String(rawId) : '1';
     document.body.dataset.mockup = id;
+    document.body.dataset.layout = (id === '4' || id === '5') ? 'fluid' : 'cards';
 
     buttons.forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.setMockup === id));
@@ -1202,6 +1296,12 @@ function initMockupSwitcher() {
 
     if (heroClassic) heroClassic.setAttribute('aria-hidden', String(id !== '1'));
     if (heroPhoto) heroPhoto.setAttribute('aria-hidden', String(id === '1'));
+
+    if (id === '5') {
+      envelopeController.reset();
+    } else {
+      envelopeController.deactivate();
+    }
 
     try {
       localStorage.setItem(MOCKUP_STORAGE_KEY, id);
@@ -1216,7 +1316,7 @@ function initMockupSwitcher() {
     if (scrollTop) {
       window.scrollTo({
         top: 0,
-        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+        behavior: id === '5' || reducedMotionQuery.matches ? 'auto' : 'smooth',
       });
     }
 

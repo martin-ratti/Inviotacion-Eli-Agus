@@ -392,12 +392,12 @@
 
   /* Floating mockup switcher */
   .mockup-switcher-btn {
-    padding: 7px 9px;
+    padding: 6px 8px;
     border-radius: 999px;
     font-family: 'Lato', sans-serif;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: rgba(245, 239, 230, 0.76);
     background: transparent;
     border: 1px solid transparent;
@@ -454,20 +454,42 @@ body:not([data-mockup="2"]) .only-m2 {
 body:not([data-mockup="3"]) .only-m3 {
   display: none !important;
 }
-body:not([data-mockup="4"]) .only-m4 {
+body:not([data-mockup="5"]) .only-m5 {
   display: none !important;
 }
-body:not([data-mockup="3"]):not([data-mockup="4"]) .only-m3-m4 {
+body:not([data-layout="fluid"]) .only-fluid {
   display: none !important;
 }
-body[data-mockup="1"] .only-m2-m3-m4 {
+body[data-mockup="1"] .only-photo-hero {
   display: none !important;
 }
-body[data-mockup="2"] .only-m1-m3-m4 {
+body[data-mockup="1"] .only-hero-date,
+body[data-mockup="2"] .only-hero-date {
+  display: none !important;
+}
+body[data-mockup="2"] .only-bottom-cd {
   display: none !important;
 }
 
-/* Mockup 4: unified editorial flow without rectangular cards */
+/* Fluid editorial layout (Mockups 4 & 5) */
+body[data-layout="fluid"] .hero-slide img {
+  transform: scale(1) translate3d(0, 0, 0);
+  transition: transform 0s linear 1s;
+  will-change: transform;
+}
+
+body[data-layout="fluid"] .hero-slide.is-active img {
+  transition: transform 6.8s ease-out 0s;
+}
+
+body[data-layout="fluid"] .hero-slide:nth-child(odd).is-active img {
+  transform: scale(1.08) translate3d(-1.2%, -0.5%, 0);
+}
+
+body[data-layout="fluid"] .hero-slide:nth-child(even).is-active img {
+  transform: scale(1.08) translate3d(1.2%, -0.5%, 0);
+}
+
 .editorial-hairline {
   display: flex;
   align-items: center;
@@ -486,11 +508,11 @@ body[data-mockup="2"] .only-m1-m3-m4 {
   background: linear-gradient(to right, transparent, rgba(192, 133, 102, 0.45), transparent);
 }
 
-body[data-mockup="4"] .section-event {
+body[data-layout="fluid"] .section-event {
   padding: 3rem 1.5rem 2rem;
 }
 
-body[data-mockup="4"] .section-event .card-boho {
+body[data-layout="fluid"] .section-event .card-boho {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -499,16 +521,16 @@ body[data-mockup="4"] .section-event .card-boho {
   backdrop-filter: none !important;
 }
 
-body[data-mockup="4"] .section-countdown {
+body[data-layout="fluid"] .section-countdown {
   padding-top: 1.5rem;
   padding-bottom: 3rem;
 }
 
-body[data-mockup="4"] .section-countdown #countdown-grid {
+body[data-layout="fluid"] .section-countdown #countdown-grid {
   gap: 0;
 }
 
-body[data-mockup="4"] .section-countdown .count-box {
+body[data-layout="fluid"] .section-countdown .count-box {
   background: transparent !important;
   border: none !important;
   border-radius: 0 !important;
@@ -517,11 +539,11 @@ body[data-mockup="4"] .section-countdown .count-box {
   backdrop-filter: none !important;
 }
 
-body[data-mockup="4"] .section-countdown .count-box:not(:last-child) {
+body[data-layout="fluid"] .section-countdown .count-box:not(:last-child) {
   border-right: 1px solid rgba(192, 133, 102, 0.28) !important;
 }
 
-body[data-mockup="4"] .section-prices {
+body[data-layout="fluid"] .section-prices {
   background: rgba(235, 225, 209, 0.44);
   border-top: 1px solid rgba(192, 133, 102, 0.22);
   border-bottom: 1px solid rgba(192, 133, 102, 0.22);
@@ -529,11 +551,11 @@ body[data-mockup="4"] .section-prices {
   padding-bottom: 3rem;
 }
 
-body[data-mockup="4"] .prices-grid {
+body[data-layout="fluid"] .prices-grid {
   gap: 0;
 }
 
-body[data-mockup="4"] .prices-grid .card-boho {
+body[data-layout="fluid"] .prices-grid .card-boho {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -542,11 +564,11 @@ body[data-mockup="4"] .prices-grid .card-boho {
   backdrop-filter: none !important;
 }
 
-body[data-mockup="4"] .prices-grid > :first-child {
+body[data-layout="fluid"] .prices-grid > :first-child {
   border-right: 1px solid rgba(192, 133, 102, 0.28) !important;
 }
 
-body[data-mockup="4"] .price-note-box {
+body[data-layout="fluid"] .price-note-box {
   background: transparent !important;
   border: none !important;
   border-top: 1px solid rgba(192, 133, 102, 0.22) !important;
@@ -555,7 +577,7 @@ body[data-mockup="4"] .price-note-box {
   padding: 1.15rem 0.5rem 0 !important;
 }
 
-body[data-mockup="4"] .section-rsvp .card-boho {
+body[data-layout="fluid"] .section-rsvp .card-boho {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -564,32 +586,181 @@ body[data-mockup="4"] .section-rsvp .card-boho {
   backdrop-filter: none !important;
 }
 
-body[data-mockup="4"] .section-rsvp .input-boho {
+body[data-layout="fluid"] .section-rsvp .input-boho {
   background-color: rgba(255, 250, 243, 0.45);
   border: 0;
   border-bottom: 1.5px solid rgba(192, 133, 102, 0.45);
   border-radius: 8px 8px 0 0;
 }
 
-body[data-mockup="4"] .section-rsvp .input-boho:focus,
-body[data-mockup="4"] .section-rsvp .input-boho:focus-visible {
+body[data-layout="fluid"] .section-rsvp .input-boho:focus,
+body[data-layout="fluid"] .section-rsvp .input-boho:focus-visible {
   border-bottom-color: #9c684f;
   box-shadow: 0 2px 0 0 rgba(156, 104, 79, 0.2);
 }
 
-body[data-mockup="4"] .section-transfer {
+body[data-layout="fluid"] .section-transfer {
   background: rgba(235, 225, 209, 0.44);
   border-top: 1px solid rgba(192, 133, 102, 0.22);
   border-bottom: 1px solid rgba(192, 133, 102, 0.22);
 }
 
-body[data-mockup="4"] .section-transfer .card-boho {
+body[data-layout="fluid"] .section-transfer .card-boho {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
   padding: 0.5rem 0 !important;
   backdrop-filter: none !important;
+}
+
+/* Interactive envelope opening overlay (Mockup 5) */
+#envelope-overlay {
+  background-color: #f2eadf;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(255, 250, 243, 0.72), rgba(226, 212, 193, 0.58) 70%, rgba(198, 179, 154, 0.45) 100%),
+    url('/fondo.webp');
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#envelope-overlay.is-opened {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.envelope-stage {
+  perspective: 1100px;
+}
+
+.envelope-body {
+  position: relative;
+  width: min(86vw, 340px);
+  aspect-ratio: 3 / 2;
+  background: #e5d8c6;
+  border-radius: 10px;
+  box-shadow: 0 24px 55px -18px rgba(59, 52, 45, 0.34), 0 4px 14px -4px rgba(59, 52, 45, 0.14);
+  border: 1px solid rgba(156, 104, 79, 0.18);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-body:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 60px -18px rgba(59, 52, 45, 0.38), 0 6px 16px -4px rgba(59, 52, 45, 0.16);
+}
+
+.envelope-body:focus-visible {
+  outline: 2px solid #8f5d45;
+  outline-offset: 6px;
+}
+
+.envelope-letter {
+  position: absolute;
+  inset: 6% 7% 6% 7%;
+  z-index: 2;
+  background: #fffaf3;
+  border: 1px solid rgba(192, 133, 102, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px -8px rgba(59, 52, 45, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  will-change: transform;
+}
+
+#envelope-overlay.is-opening .envelope-letter {
+  transform: translateY(-38%);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 58%;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.28s;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 7px rgba(59, 52, 45, 0.16));
+  will-change: transform;
+}
+
+#envelope-overlay.is-opening .envelope-flap {
+  transform: rotateX(-165deg);
+  z-index: 1;
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 5;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 32% 30%, #c08566 0%, #8c5940 58%, #6d412c 100%);
+  border: 2px solid rgba(255, 250, 243, 0.38);
+  box-shadow: 0 8px 20px -4px rgba(59, 52, 45, 0.48), inset 0 1px 4px rgba(255, 250, 243, 0.35), inset 0 -3px 6px rgba(45, 27, 19, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fffaf3;
+  font-family: 'Vidaloka', serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.envelope-seal::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 243, 0.32);
+}
+
+.envelope-seal::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(156, 104, 79, 0.45);
+  animation: sealPulse 2.4s ease-out infinite;
+}
+
+#envelope-overlay.is-opening .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.78);
+}
+
+#envelope-overlay.is-opening .envelope-seal::after {
+  animation: none;
+}
+
+@keyframes sealPulse {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.32); opacity: 0; }
+  100% { transform: scale(1.32); opacity: 0; }
 }
 
 @keyframes expandFade {
@@ -650,5 +821,20 @@ body[data-mockup="4"] .section-transfer .card-boho {
   .hero-slide,
   .carousel-dot {
     transition: none !important;
+  }
+  body[data-layout="fluid"] .hero-slide img {
+    transform: none !important;
+    transition: none !important;
+  }
+  #envelope-overlay,
+  .envelope-letter,
+  .envelope-flap,
+  .envelope-seal,
+  .envelope-body {
+    transition: none !important;
+  }
+  .envelope-seal::after {
+    animation: none !important;
+    display: none !important;
   }
 }
