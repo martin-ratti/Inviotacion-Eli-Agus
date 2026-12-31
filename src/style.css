@@ -457,13 +457,13 @@ body:not([data-mockup="3"]) .only-m3 {
 body:not([data-mockup="4"]) .only-m4 {
   display: none !important;
 }
-body:not([data-mockup="2"]):not([data-mockup="4"]) .only-m2-m4 {
+body:not([data-mockup="3"]):not([data-mockup="4"]) .only-m3-m4 {
   display: none !important;
 }
 body[data-mockup="1"] .only-m2-m3-m4 {
   display: none !important;
 }
-body:not([data-mockup="1"]):not([data-mockup="3"]) .only-m1-m3 {
+body[data-mockup="2"] .only-m1-m3-m4 {
   display: none !important;
 }
 
@@ -497,6 +497,28 @@ body[data-mockup="4"] .section-event .card-boho {
   border-radius: 0 !important;
   padding: 0 !important;
   backdrop-filter: none !important;
+}
+
+body[data-mockup="4"] .section-countdown {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+body[data-mockup="4"] .section-countdown #countdown-grid {
+  gap: 0;
+}
+
+body[data-mockup="4"] .section-countdown .count-box {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  aspect-ratio: auto !important;
+  padding: 0.5rem 0.25rem !important;
+  backdrop-filter: none !important;
+}
+
+body[data-mockup="4"] .section-countdown .count-box:not(:last-child) {
+  border-right: 1px solid rgba(192, 133, 102, 0.28) !important;
 }
 
 body[data-mockup="4"] .section-prices {

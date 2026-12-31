@@ -166,16 +166,16 @@
       <!-- Zona central abierta para lucir la foto -->
       <div class="flex-1 w-full pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Zona inferior: Fecha/lugar (M3), contador (M2/M4), dots y desliza -->
+      <!-- Zona inferior: Fecha/lugar (M3/M4), contador (M2), dots y desliza -->
       <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-20 sm:pb-24 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
-        <div class="only-m3">
+        <div class="only-m3-m4">
           <p class="font-serif italic text-cream/90 text-sm sm:text-base mb-0.5">Sábado</p>
           <p class="font-serif text-lg sm:text-2xl tracking-[0.2em] sm:tracking-[0.28em] whitespace-nowrap text-[#fffaf3] uppercase">06 · Marzo · 2027</p>
           <p class="font-sans text-[11px] tracking-[0.3em] text-cream/90 uppercase mt-1">Arequito · Santa Fe</p>
         </div>
 
-        <!-- Contador compacto flotante (Mockups 2 y 4) -->
-        <div class="only-m2-m4 w-full max-w-[320px] sm:max-w-sm">
+        <!-- Contador compacto flotante (solo Mockup 2) -->
+        <div class="only-m2 w-full max-w-[320px] sm:max-w-sm">
           <div data-cd-grid class="grid grid-cols-4 gap-2">
             <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
               <div data-cd="days" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
@@ -426,7 +426,7 @@
             <a href="https://maps.app.goo.gl/7McUs6XsjDabVpo18" target="_blank" rel="noopener noreferrer"
               class="btn-outline w-full sm:w-auto justify-center">Ver mapa</a>
             <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+de+Eliana+y+Agust%C3%ADn&dates=20270307T000000Z/20270307T100000Z&details=¡Los+esperamos+para+festejar!&location=Sal%C3%B3n+Chico+de+9+de+Julio,+Arequito,+Santa+Fe,+Argentina"
-              target="_blank" rel="noopener noreferrer" class="only-m2-m4 btn-boho w-full sm:w-auto justify-center">
+              target="_blank" rel="noopener noreferrer" class="only-m2 btn-boho w-full sm:w-auto justify-center">
               Agendar
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -499,8 +499,13 @@
       </p>
     </section>
 
-    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1 y 3) ============ -->
-    <section class="only-m1-m3 relative px-6 py-12 text-center fade-in">
+    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1, 3 y 4) ============ -->
+    <section class="only-m1-m3-m4 section-countdown relative px-6 py-12 text-center fade-in">
+      <div class="only-m4 editorial-hairline mb-8" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 22 22">
+          <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.75" />
+        </svg>
+      </div>
       <h2 class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</h2>
       <p id="countdown-subtitle" data-cd-subtitle class="font-serif italic text-ink/80 mb-8">¡Cada vez falta menos!</p>
 
