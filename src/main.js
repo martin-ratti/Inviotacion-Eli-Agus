@@ -3,44 +3,37 @@ const PRICE_ADULT = 90000;
 const PRICE_CHILD = 45000;
 const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
 const RSVP_FETCH_TIMEOUT_MS = 15000;
-const MOCKUP_STORAGE_KEY = 'invitation_mockup_variant';
 
 // Fuente única de fotos optimizadas (WebP en public/fotos/)
 const PHOTOS = [
   {
     src: '/fotos/01-mirada-campo.webp',
     alt: 'Eliana y Agustín mirándose en el campo al atardecer',
-    cardPos: '50% 25%',
     heroPos: '50% 28%',
   },
   {
     src: '/fotos/02-risa-atardecer.webp',
     alt: 'Eliana y Agustín riendo en el campo con el sol de atardecer',
-    cardPos: '50% 40%',
     heroPos: '50% 42%',
   },
   {
     src: '/fotos/03-brindis-picnic.webp',
     alt: 'Eliana y Agustín brindando con copas de vino en un picnic',
-    cardPos: '50% 45%',
     heroPos: '50% 52%',
   },
   {
     src: '/fotos/04-abrazo-bosque.webp',
     alt: 'Eliana y Agustín abrazados en un claro del bosque',
-    cardPos: '50% 38%',
     heroPos: '50% 48%',
   },
   {
     src: '/fotos/05-beso-campo.webp',
     alt: 'Beso entre Eliana y Agustín al atardecer en el campo',
-    cardPos: '50% 48%',
     heroPos: '50% 48%',
   },
   {
     src: '/fotos/06-silueta-atardecer.webp',
     alt: 'Silueta a contraluz de Eliana y Agustín con un ramo de flores',
-    cardPos: '50% 28%',
     heroPos: '50% 30%',
   },
 ];
@@ -903,72 +896,44 @@ if (storedConfirmation?.confirmed) {
   });
 }
 
-// ============ CARRUSELES REUTILIZABLES ============
-function initCarousel({
-  rootId,
-  mode = 'slide',
-  startIndex = 0,
-  autoplayMs = 5000,
-  posKey = 'cardPos',
-  lazyExceptInitial = false,
-}) {
-  const root = document.getElementById(rootId);
+// ============ CARRUSEL DE PORTADA (HERO FOTO) ============
+function initHeroCarousel({ startIndex = 1, autoplayMs = 6000, autoplayEnabled = true } = {}) {
+  const root = document.getElementById('hero-photo');
   if (!root || PHOTOS.length === 0) return null;
 
-  const track = root.querySelector('[data-carousel-track]');
   const slidesContainer = root.querySelector('[data-carousel-slides]');
   const dotsContainer = root.querySelector('[data-carousel-dots]');
-  const counterEl = root.querySelector('[data-carousel-counter]');
   const prevBtn = root.querySelector('[data-carousel-prev]');
   const nextBtn = root.querySelector('[data-carousel-next]');
 
-  const targetContainer = mode === 'fade' ? slidesContainer : track;
-  if (!targetContainer) return null;
+  if (!slidesContainer) return null;
 
   let currentIndex = ((startIndex % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
   let autoplayTimer = null;
   let isPausedByHover = false;
+  let isAutoplayActive = autoplayEnabled;
   let touchStartX = 0;
   let touchStartY = 0;
   let isSwiping = false;
 
   const slideEls = [];
   const dotEls = [];
-  let scrollRafId = null;
 
-  targetContainer.replaceChildren();
+  slidesContainer.replaceChildren();
   PHOTOS.forEach((photo, idx) => {
     const slide = document.createElement('div');
-    if (mode === 'fade') {
-      slide.className = 'hero-slide';
-    } else if (mode === 'scroll') {
-      slide.className = 'carousel-peek-slide';
-    } else {
-      slide.className = 'carousel-slide';
-    }
+    slide.className = 'hero-slide';
 
     const img = document.createElement('img');
     img.src = photo.src;
     img.alt = photo.alt;
     img.draggable = false;
     img.decoding = idx === currentIndex ? 'sync' : 'async';
-    if (lazyExceptInitial && idx !== currentIndex) {
-      img.loading = 'lazy';
-    }
     img.className = 'w-full h-full object-cover';
-    img.style.objectPosition = photo[posKey] || '50% 50%';
-
-    if (mode === 'scroll') {
-      slide.addEventListener('click', () => {
-        if (idx !== currentIndex) {
-          goTo(idx);
-          restartAutoplay();
-        }
-      });
-    }
+    img.style.objectPosition = photo.heroPos || '50% 50%';
 
     slide.appendChild(img);
-    targetContainer.appendChild(slide);
+    slidesContainer.appendChild(slide);
     slideEls.push(slide);
   });
 
@@ -989,47 +954,21 @@ function initCarousel({
     });
   }
 
-  function updateIndicators() {
-    if (mode === 'fade' || mode === 'scroll') {
-      slideEls.forEach((slide, idx) => {
-        slide.classList.toggle('is-active', idx === currentIndex);
-      });
-    }
+  function render() {
+    slideEls.forEach((slide, idx) => {
+      slide.classList.toggle('is-active', idx === currentIndex);
+    });
 
     dotEls.forEach((dot, idx) => {
       const active = idx === currentIndex;
       dot.classList.toggle('is-active', active);
       dot.setAttribute('aria-selected', String(active));
     });
-
-    if (counterEl) {
-      counterEl.textContent = `${currentIndex + 1} / ${PHOTOS.length}`;
-    }
   }
 
-  function scrollToIndex(idx, { instant = false } = {}) {
-    if (!track) return;
-    const targetSlide = slideEls[idx];
-    if (!targetSlide) return;
-    const left = targetSlide.offsetLeft - (track.clientWidth - targetSlide.clientWidth) / 2;
-    track.scrollTo({
-      left,
-      behavior: instant || reducedMotionQuery.matches ? 'auto' : 'smooth',
-    });
-  }
-
-  function render({ instant = false } = {}) {
-    if (mode === 'slide' && track) {
-      track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
-    } else if (mode === 'scroll') {
-      scrollToIndex(currentIndex, { instant });
-    }
-    updateIndicators();
-  }
-
-  function goTo(index, options) {
+  function goTo(index) {
     currentIndex = ((index % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
-    render(options);
+    render();
   }
 
   function stopAutoplay() {
@@ -1040,16 +979,17 @@ function initCarousel({
   }
 
   function startAutoplay() {
+    isAutoplayActive = true;
     stopAutoplay();
     if (reducedMotionQuery.matches || autoplayMs <= 0 || isPausedByHover) return;
     autoplayTimer = setInterval(() => {
-      if (document.hidden || root.offsetParent === null) return;
+      if (document.hidden) return;
       goTo(currentIndex + 1);
     }, autoplayMs);
   }
 
   function restartAutoplay() {
-    startAutoplay();
+    if (isAutoplayActive) startAutoplay();
   }
 
   if (prevBtn) {
@@ -1073,7 +1013,7 @@ function initCarousel({
 
   root.addEventListener('mouseleave', () => {
     isPausedByHover = false;
-    startAutoplay();
+    if (isAutoplayActive) startAutoplay();
   });
 
   root.addEventListener('keydown', (e) => {
@@ -1088,106 +1028,74 @@ function initCarousel({
     }
   });
 
-  if (mode === 'scroll' && track) {
-    track.addEventListener('scroll', () => {
-      if (scrollRafId !== null) return;
-      scrollRafId = requestAnimationFrame(() => {
-        scrollRafId = null;
-        const centerX = track.scrollLeft + track.clientWidth / 2;
-        let nearestIdx = currentIndex;
-        let nearestDist = Infinity;
-        slideEls.forEach((slide, idx) => {
-          const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
-          const dist = Math.abs(slideCenter - centerX);
-          if (dist < nearestDist) {
-            nearestDist = dist;
-            nearestIdx = idx;
-          }
-        });
-        if (nearestIdx !== currentIndex) {
-          currentIndex = nearestIdx;
-          updateIndicators();
-        }
-      });
-    }, { passive: true });
-  } else {
-    root.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      isSwiping = true;
-      stopAutoplay();
-    }, { passive: true });
+  root.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    isSwiping = true;
+    stopAutoplay();
+  }, { passive: true });
 
-    root.addEventListener('touchend', (e) => {
-      if (!isSwiping || e.changedTouches.length !== 1) return;
-      isSwiping = false;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
-        goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
-      }
-      startAutoplay();
-    }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    if (!isSwiping || e.changedTouches.length !== 1) return;
+    isSwiping = false;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+      goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+    }
+    if (isAutoplayActive) startAutoplay();
+  }, { passive: true });
 
-    root.addEventListener('touchcancel', () => {
-      isSwiping = false;
-      startAutoplay();
-    }, { passive: true });
-  }
+  root.addEventListener('touchcancel', () => {
+    isSwiping = false;
+    if (isAutoplayActive) startAutoplay();
+  }, { passive: true });
 
   if (typeof reducedMotionQuery.addEventListener === 'function') {
     reducedMotionQuery.addEventListener('change', () => {
       if (reducedMotionQuery.matches) stopAutoplay();
-      else startAutoplay();
+      else if (isAutoplayActive) startAutoplay();
     });
   }
 
-  render({ instant: true });
-  startAutoplay();
+  render();
+  if (isAutoplayActive) startAutoplay();
 
   return { goTo, startAutoplay, stopAutoplay };
 }
 
-initCarousel({
-  rootId: 'card-carousel',
-  mode: 'scroll',
-  startIndex: 0,
-  autoplayMs: 0,
-  posKey: 'cardPos',
-  lazyExceptInitial: true,
-});
+function revealVisibleFadeIns() {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  document.querySelectorAll('.fade-in:not(.visible)').forEach((el) => {
+    if (reducedMotionQuery.matches) {
+      el.classList.add('visible');
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.98 && rect.bottom > 0) {
+      el.classList.add('visible');
+      fadeInObserver.unobserve(el);
+    }
+  });
+}
 
-initCarousel({
-  rootId: 'hero-photo',
-  mode: 'fade',
-  startIndex: 1,
-  autoplayMs: 6000,
-  posKey: 'heroPos',
-  lazyExceptInitial: false,
-});
-
-// ============ SOBRE INTERACTIVO (Mockup 4 · Prueba) ============
+// ============ SOBRE DE APERTURA INTERACTIVO ============
 function initEnvelopeOverlay({ onOpen } = {}) {
   const overlay = document.getElementById('envelope-overlay');
   const trigger = document.getElementById('envelope-trigger');
   const openBtn = document.getElementById('btn-open-envelope');
-  const replayBtn = document.getElementById('btn-replay-envelope');
 
   if (!overlay) {
-    return { reset: () => {}, deactivate: () => {} };
+    document.body.classList.add('is-revealed');
+    if (typeof onOpen === 'function') onOpen();
+    return;
   }
 
-  let openTimer = null;
   let isOpening = false;
   let isOpened = false;
 
-  function clearOpenTimer() {
-    if (openTimer) {
-      clearTimeout(openTimer);
-      openTimer = null;
-    }
-  }
+  document.body.classList.add('overflow-hidden');
 
   function finishOpen() {
     isOpening = false;
@@ -1195,41 +1103,23 @@ function initEnvelopeOverlay({ onOpen } = {}) {
     overlay.classList.add('is-opened');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('overflow-hidden');
-    if (replayBtn) replayBtn.classList.remove('hidden');
+    document.body.classList.add('is-revealed');
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (typeof onOpen === 'function') onOpen();
+    setTimeout(() => {
+      overlay.classList.add('hidden');
+    }, reducedMotionQuery.matches ? 0 : 650);
   }
 
   function openEnvelope() {
-    if (isOpening || isOpened || document.body.dataset.mockup !== '4') return;
+    if (isOpening || isOpened) return;
     isOpening = true;
+    overlay.classList.add('is-opening');
     if (reducedMotionQuery.matches) {
-      overlay.classList.add('is-opening');
       finishOpen();
       return;
     }
-    overlay.classList.add('is-opening');
-    openTimer = setTimeout(finishOpen, 720);
-  }
-
-  function reset() {
-    clearOpenTimer();
-    isOpening = false;
-    isOpened = false;
-    overlay.classList.remove('is-opening', 'is-opened');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('overflow-hidden');
-    if (replayBtn) replayBtn.classList.add('hidden');
-  }
-
-  function deactivate() {
-    clearOpenTimer();
-    isOpening = false;
-    isOpened = false;
-    overlay.classList.remove('is-opening', 'is-opened');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('overflow-hidden');
-    if (replayBtn) replayBtn.classList.add('hidden');
+    setTimeout(finishOpen, 720);
   }
 
   if (trigger) {
@@ -1245,110 +1135,17 @@ function initEnvelopeOverlay({ onOpen } = {}) {
   if (openBtn) {
     openBtn.addEventListener('click', openEnvelope);
   }
-
-  if (replayBtn) {
-    replayBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      reset();
-    });
-  }
-
-  return { reset, deactivate };
 }
 
-// ============ SELECTOR DE MOCKUPS (1 / 2 / 3 / 4) ============
-function initMockupSwitcher() {
-  const validMockups = new Set(['1', '2', '3', '4']);
-  const buttons = document.querySelectorAll('[data-set-mockup]');
-  const heroClassic = document.getElementById('hero-classic');
-  const heroPhoto = document.getElementById('hero-photo');
+const heroCarousel = initHeroCarousel({
+  startIndex: 1,
+  autoplayMs: 6000,
+  autoplayEnabled: false,
+});
 
-  function revealVisibleFadeIns() {
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    document.querySelectorAll('.fade-in:not(.visible)').forEach((el) => {
-      if (el.offsetParent === null) return;
-      if (reducedMotionQuery.matches) {
-        el.classList.add('visible');
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.98 && rect.bottom > 0) {
-        el.classList.add('visible');
-        fadeInObserver.unobserve(el);
-      } else {
-        fadeInObserver.observe(el);
-      }
-    });
-  }
-
-  const envelopeController = initEnvelopeOverlay({
-    onOpen: () => requestAnimationFrame(revealVisibleFadeIns),
-  });
-
-  function normalizeMockupId(rawId) {
-    const str = String(rawId ?? '');
-    if (str === '5') return '4';
-    return validMockups.has(str) ? str : '1';
-  }
-
-  function setMockup(rawId, { scrollTop = false } = {}) {
-    const id = normalizeMockupId(rawId);
-    document.body.dataset.mockup = id;
-    document.body.dataset.layout = id === '4' ? 'fluid' : 'cards';
-
-    buttons.forEach((btn) => {
-      btn.setAttribute('aria-selected', String(btn.dataset.setMockup === id));
-    });
-
-    if (heroClassic) heroClassic.setAttribute('aria-hidden', String(id !== '1'));
-    if (heroPhoto) heroPhoto.setAttribute('aria-hidden', String(id === '1'));
-
-    if (id === '4') {
-      envelopeController.reset();
-    } else {
-      envelopeController.deactivate();
-    }
-
-    try {
-      localStorage.setItem(MOCKUP_STORAGE_KEY, id);
-    } catch (_) {}
-
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('mockup', id);
-      window.history.replaceState({}, '', url);
-    } catch (_) {}
-
-    if (scrollTop) {
-      window.scrollTo({
-        top: 0,
-        behavior: id === '4' || reducedMotionQuery.matches ? 'auto' : 'smooth',
-      });
-    }
-
+initEnvelopeOverlay({
+  onOpen: () => {
     requestAnimationFrame(revealVisibleFadeIns);
-  }
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setMockup(btn.dataset.setMockup, { scrollTop: true });
-    });
-  });
-
-  let initial = '1';
-  try {
-    const fromQuery = new URLSearchParams(window.location.search).get('mockup');
-    if (fromQuery === '5' || (fromQuery && validMockups.has(fromQuery))) {
-      initial = normalizeMockupId(fromQuery);
-    } else {
-      const fromStorage = localStorage.getItem(MOCKUP_STORAGE_KEY);
-      if (fromStorage === '5' || (fromStorage && validMockups.has(fromStorage))) {
-        initial = normalizeMockupId(fromStorage);
-      }
-    }
-  } catch (_) {}
-
-  setMockup(initial, { scrollTop: false });
-}
-
-initMockupSwitcher();
+    if (heroCarousel) heroCarousel.startAutoplay();
+  },
+});
