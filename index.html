@@ -558,16 +558,19 @@
         <div class="card-boho p-6 text-center">
           <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Mayores</p>
           <p id="price-adult-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ 90.000</p>
-          <p class="font-sans text-[11px] text-ink/75 italic">Valor general</p>
+          <p class="font-sans text-[11px] text-ink/75 italic">Desde 13 años</p>
         </div>
         <div class="card-boho p-6 text-center">
           <p class="font-sans text-xs tracking-widest text-terradark uppercase mb-1">Menores</p>
           <p id="price-child-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ 45.000</p>
-          <p class="font-sans text-[11px] text-ink/75 italic">Niños (hasta 10 años)</p>
+          <p class="font-sans text-[11px] text-ink/75 italic">De 5 a 12 años</p>
         </div>
       </div>
 
       <div class="price-note-box max-w-md mx-auto mt-4 rounded-2xl bg-sand/35 border border-terra/20 px-5 py-3.5 text-center">
+        <p class="font-sans text-xs text-ink/75 italic mb-2">
+          Menores de 5 años no abonan tarjeta.
+        </p>
         <p class="font-sans text-xs sm:text-sm text-ink/85 leading-relaxed">
           No es necesario abonar la tarjeta al confirmar tu asistencia.
         </p>
@@ -600,7 +603,7 @@
       <div class="card-boho p-8 max-w-md mx-auto text-center shadow-sm">
         <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-2">Confirmá tu asistencia</p>
         <h2 class="font-serif text-3xl text-terradark mb-2">¿Venís?</h2>
-        <p class="font-serif italic text-ink/80 mb-6">Te agradecemos confirmar lo antes posible para ayudarnos con la organización. No es necesario abonar la tarjeta al confirmar.</p>
+        <p class="font-serif italic text-ink/80 mb-6">Te agradecemos confirmar lo antes posible para ayudarnos con la organización.</p>
 
         <form id="rsvp-form" class="space-y-3 text-left">
           <div>
@@ -627,11 +630,11 @@
             <legend class="sr-only">Detalles de asistencia y preferencias de menú</legend>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="adults-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Mayores</label>
+                <label for="adults-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Mayores (+12)</label>
                 <input type="number" id="adults-count" name="adults-count" inputmode="numeric" min="0" max="10" placeholder="0" value="0" class="input-boho" />
               </div>
               <div>
-                <label for="kids-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Menores</label>
+                <label for="kids-count" class="block font-sans text-[11px] tracking-widest text-terradark uppercase mb-1 ml-1">Menores (5 a 12)</label>
                 <input type="number" id="kids-count" name="kids-count" inputmode="numeric" min="0" max="10" placeholder="0" value="0" class="input-boho" />
               </div>
             </div>
