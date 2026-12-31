@@ -105,7 +105,7 @@
 
         <!-- Scroll hint discreto -->
         <a href="#historia-editorial" aria-label="Deslizar hacia abajo para leer nuestro mensaje"
-          class="inline-flex flex-col items-center gap-0.5 text-cream/90 hover:text-white transition-opacity mt-0.5">
+          class="inline-flex flex-col items-center gap-0.5 text-cream/90 hover:text-[#fffaf3] transition-opacity mt-0.5">
           <span class="font-serif italic text-[11px] sm:text-xs">desliza</span>
           <svg width="16" height="20" viewBox="0 0 20 26" class="animate-bounce" aria-hidden="true">
             <path d="M10 3 L10 20 M 5 15 L 10 20 L 15 15" stroke="currentColor" stroke-width="1.3" fill="none"
@@ -535,15 +535,36 @@
     <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-10">Eliana &amp; Agustín · 2027</p>
   </footer>
 
-  <!-- Botón discreto (solo ícono) para volver a la pantalla del sobre -->
-  <button type="button" id="btn-replay-envelope" aria-label="Volver a ver el sobre" title="Ver sobre"
-    class="hidden fixed top-3.5 right-3.5 z-30 w-9 h-9 rounded-full bg-ink/30 hover:bg-ink/55 text-cream/80 hover:text-cream backdrop-blur-sm border border-cream/20 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-    </svg>
-  </button>
+  <!-- Música de fondo (agregar el archivo como public/musica.mp3) -->
+  <audio id="bg-music" src="/musica.mp3" loop preload="none"></audio>
+
+  <!-- Controles discretos flotantes (música + volver al sobre) -->
+  <div id="floating-controls" class="hidden fixed top-3.5 right-3.5 z-30 items-center gap-2">
+    <button type="button" id="btn-toggle-music" aria-label="Silenciar música" aria-pressed="false" title="Música"
+      class="w-9 h-9 rounded-full bg-ink/30 hover:bg-ink/55 text-cream/80 hover:text-cream backdrop-blur-sm border border-cream/20 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
+      <svg id="icon-music-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-music-off" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+
+    <button type="button" id="btn-replay-envelope" aria-label="Volver a ver el sobre" title="Ver sobre"
+      class="w-9 h-9 rounded-full bg-ink/30 hover:bg-ink/55 text-cream/80 hover:text-cream backdrop-blur-sm border border-cream/20 flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+    </button>
+  </div>
 
   <!-- Pantalla de apertura tipo cortina con sello de lacre -->
   <div id="envelope-overlay" class="fixed inset-0 z-40 overflow-hidden">
@@ -568,7 +589,7 @@
 
   <!-- Toast Notification -->
   <div id="toast-success" role="status" aria-live="polite" aria-atomic="true"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 bg-white/95 px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl shadow-xl border border-terra/20 backdrop-blur-md pointer-events-none max-w-[calc(100vw-32px)] sm:max-w-md w-max">
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 bg-[#fffaf3]/95 px-5 py-3.5 sm:px-6 sm:py-4 rounded-2xl shadow-xl border border-terra/20 backdrop-blur-md pointer-events-none max-w-[calc(100vw-32px)] sm:max-w-md w-max">
     <div id="toast-icon-wrapper" class="shrink-0 flex items-center justify-center" aria-hidden="true">
       <svg id="toast-icon-success" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9caa8b"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

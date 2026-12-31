@@ -72,7 +72,7 @@
 
   /* Countdown boxes */
   .count-box {
-    background: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 250, 243, 0.72);
     border: 1px solid rgba(192, 133, 102, 0.25);
     backdrop-filter: blur(4px);
   }
@@ -170,7 +170,7 @@
   .btn-copied {
     background-color: #627056 !important;
     border-color: #627056 !important;
-    color: #ffffff !important;
+    color: #fffaf3 !important;
     animation: buttonPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     box-shadow: 0 6px 20px -6px rgba(98, 112, 86, 0.55) !important;
   }
@@ -334,7 +334,7 @@
 
   @media (max-width: 1023px) {
     .count-box {
-      background: rgba(255, 255, 255, 0.9) !important;
+      background: rgba(255, 250, 243, 0.92) !important;
       backdrop-filter: none !important;
     }
     .card-boho {

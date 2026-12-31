@@ -1080,16 +1080,129 @@ function revealVisibleFadeIns() {
   });
 }
 
+// ============ MÚSICA DE FONDO (public/musica.mp3) ============
+function initBackgroundMusic({ isEnvelopeOpen = () => true } = {}) {
+  const audio = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('btn-toggle-music');
+  const iconOn = document.getElementById('icon-music-on');
+  const iconOff = document.getElementById('icon-music-off');
+
+  if (!audio) {
+    return { start: () => {}, pause: () => {} };
+  }
+
+  const TARGET_VOLUME = 0.45;
+  const FADE_DURATION_MS = 1400;
+  const FADE_STEP_MS = 70;
+
+  let fadeTimer = null;
+  let userMuted = false;
+  let hasStarted = false;
+
+  function clearFade() {
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+  }
+
+  function updateUI(muted) {
+    if (iconOn) iconOn.classList.toggle('hidden', muted);
+    if (iconOff) iconOff.classList.toggle('hidden', !muted);
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(muted));
+      toggleBtn.setAttribute('aria-label', muted ? 'Activar música' : 'Silenciar música');
+      toggleBtn.setAttribute('title', muted ? 'Activar música' : 'Silenciar música');
+    }
+  }
+
+  function fadeIn() {
+    clearFade();
+    const steps = Math.max(1, Math.round(FADE_DURATION_MS / FADE_STEP_MS));
+    const delta = TARGET_VOLUME / steps;
+    let current = 0;
+    audio.volume = 0;
+    fadeTimer = setInterval(() => {
+      current = Math.min(TARGET_VOLUME, current + delta);
+      audio.volume = current;
+      if (current >= TARGET_VOLUME) clearFade();
+    }, FADE_STEP_MS);
+  }
+
+  function playWithFade() {
+    hasStarted = true;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          fadeIn();
+          updateUI(false);
+        })
+        .catch(() => {
+          updateUI(true);
+        });
+    } else {
+      fadeIn();
+      updateUI(false);
+    }
+  }
+
+  function start() {
+    if (userMuted) {
+      updateUI(true);
+      return;
+    }
+    playWithFade();
+  }
+
+  function pause() {
+    clearFade();
+    audio.pause();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        userMuted = false;
+        playWithFade();
+      } else {
+        userMuted = true;
+        pause();
+        updateUI(true);
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      pause();
+    } else if (hasStarted && !userMuted && isEnvelopeOpen()) {
+      playWithFade();
+    }
+  });
+
+  updateUI(false);
+
+  return { start, pause };
+}
+
 // ============ APERTURA Y CIERRE TIPO CORTINA ============
-function initEnvelopeOverlay({ onOpen, onReset } = {}) {
+function initEnvelopeOverlay({ onStartOpen, onOpen, onReset } = {}) {
   const overlay = document.getElementById('envelope-overlay');
   const openTriggers = document.querySelectorAll('[data-envelope-open]');
+  const floatingControls = document.getElementById('floating-controls');
   const replayBtn = document.getElementById('btn-replay-envelope');
+
+  function setControlsVisible(visible) {
+    if (!floatingControls) return;
+    floatingControls.classList.toggle('hidden', !visible);
+    floatingControls.classList.toggle('flex', visible);
+  }
 
   if (!overlay) {
     document.body.classList.add('is-revealed');
     if (typeof onOpen === 'function') onOpen();
-    return;
+    return { isOpen: () => true };
   }
 
   let isOpening = false;
@@ -1113,7 +1226,7 @@ function initEnvelopeOverlay({ onOpen, onReset } = {}) {
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('overflow-hidden');
     document.body.classList.add('is-revealed');
-    if (replayBtn) replayBtn.classList.remove('hidden');
+    setControlsVisible(true);
     if (typeof onOpen === 'function') onOpen();
     hideTimer = setTimeout(() => {
       overlay.classList.add('hidden');
@@ -1124,6 +1237,7 @@ function initEnvelopeOverlay({ onOpen, onReset } = {}) {
     if (isOpening || isClosing || isOpened) return;
     isOpening = true;
     clearTimers();
+    if (typeof onStartOpen === 'function') onStartOpen();
     overlay.classList.add('is-opening');
 
     if (reducedMotionQuery.matches) {
@@ -1145,7 +1259,7 @@ function initEnvelopeOverlay({ onOpen, onReset } = {}) {
     isClosing = true;
     clearTimers();
 
-    if (replayBtn) replayBtn.classList.add('hidden');
+    setControlsVisible(false);
     document.body.classList.add('overflow-hidden');
 
     overlay.classList.remove('hidden', 'is-opened');
@@ -1184,6 +1298,8 @@ function initEnvelopeOverlay({ onOpen, onReset } = {}) {
   }
 
   document.body.classList.add('overflow-hidden');
+
+  return { isOpen: () => isOpened };
 }
 
 const heroCarousel = initHeroCarousel({
@@ -1192,12 +1308,21 @@ const heroCarousel = initHeroCarousel({
   autoplayEnabled: false,
 });
 
-initEnvelopeOverlay({
+let envelopeState = { isOpen: () => false };
+const bgMusic = initBackgroundMusic({
+  isEnvelopeOpen: () => envelopeState.isOpen(),
+});
+
+envelopeState = initEnvelopeOverlay({
+  onStartOpen: () => {
+    bgMusic.start();
+  },
   onOpen: () => {
     requestAnimationFrame(revealVisibleFadeIns);
     if (heroCarousel) heroCarousel.startAutoplay();
   },
   onReset: () => {
+    bgMusic.pause();
     if (heroCarousel) heroCarousel.stopAutoplay();
   },
 });
