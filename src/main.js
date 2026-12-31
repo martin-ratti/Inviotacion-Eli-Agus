@@ -3,6 +3,47 @@ const PRICE_ADULT = 35000;
 const PRICE_CHILD = 15000;
 const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
 const RSVP_FETCH_TIMEOUT_MS = 15000;
+const MOCKUP_STORAGE_KEY = 'invitation_mockup_variant';
+
+// Fuente única de fotos optimizadas (WebP en public/fotos/)
+const PHOTOS = [
+  {
+    src: '/fotos/01-mirada-campo.webp',
+    alt: 'Eliana y Agustín mirándose en el campo al atardecer',
+    cardPos: '50% 25%',
+    heroPos: '50% 28%',
+  },
+  {
+    src: '/fotos/02-risa-atardecer.webp',
+    alt: 'Eliana y Agustín riendo en el campo con el sol de atardecer',
+    cardPos: '50% 40%',
+    heroPos: '50% 42%',
+  },
+  {
+    src: '/fotos/03-brindis-picnic.webp',
+    alt: 'Eliana y Agustín brindando con copas de vino en un picnic',
+    cardPos: '50% 45%',
+    heroPos: '50% 52%',
+  },
+  {
+    src: '/fotos/04-abrazo-bosque.webp',
+    alt: 'Eliana y Agustín abrazados en un claro del bosque',
+    cardPos: '50% 38%',
+    heroPos: '50% 48%',
+  },
+  {
+    src: '/fotos/05-beso-campo.webp',
+    alt: 'Beso entre Eliana y Agustín al atardecer en el campo',
+    cardPos: '50% 48%',
+    heroPos: '50% 48%',
+  },
+  {
+    src: '/fotos/06-silueta-atardecer.webp',
+    alt: 'Silueta a contraluz de Eliana y Agustín con un ramo de flores',
+    cardPos: '50% 28%',
+    heroPos: '50% 30%',
+  },
+];
 
 // Preferencia de movimiento reducido del sistema
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,23 +69,23 @@ function updateCountdown() {
   const rawDiff = targetDate - now;
   const diff = Math.max(0, rawDiff);
 
-  const daysEl = document.getElementById('cd-days');
-  const hoursEl = document.getElementById('cd-hours');
-  const minsEl = document.getElementById('cd-mins');
-  const secsEl = document.getElementById('cd-secs');
-  const gridEl = document.getElementById('countdown-grid');
-  const arrivedEl = document.getElementById('countdown-arrived');
-  const subtitleEl = document.getElementById('countdown-subtitle');
+  const daysEls = document.querySelectorAll('[data-cd="days"]');
+  const hoursEls = document.querySelectorAll('[data-cd="hours"]');
+  const minsEls = document.querySelectorAll('[data-cd="mins"]');
+  const secsEls = document.querySelectorAll('[data-cd="secs"]');
+  const gridEls = document.querySelectorAll('[data-cd-grid]');
+  const arrivedEls = document.querySelectorAll('[data-cd-arrived]');
+  const subtitleEls = document.querySelectorAll('[data-cd-subtitle]');
 
   if (rawDiff <= 0) {
-    if (daysEl) daysEl.textContent = '00';
-    if (hoursEl) hoursEl.textContent = '00';
-    if (minsEl) minsEl.textContent = '00';
-    if (secsEl) secsEl.textContent = '00';
+    daysEls.forEach((el) => { el.textContent = '00'; });
+    hoursEls.forEach((el) => { el.textContent = '00'; });
+    minsEls.forEach((el) => { el.textContent = '00'; });
+    secsEls.forEach((el) => { el.textContent = '00'; });
 
-    if (gridEl) gridEl.classList.add('hidden');
-    if (subtitleEl) subtitleEl.classList.add('hidden');
-    if (arrivedEl) arrivedEl.classList.remove('hidden');
+    gridEls.forEach((el) => el.classList.add('hidden'));
+    subtitleEls.forEach((el) => el.classList.add('hidden'));
+    arrivedEls.forEach((el) => el.classList.remove('hidden'));
 
     if (countdownInterval) {
       clearInterval(countdownInterval);
@@ -53,15 +94,15 @@ function updateCountdown() {
     return;
   }
 
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
+  const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+  const h = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+  const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+  const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
 
-  if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
-  if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
-  if (minsEl) minsEl.textContent = String(m).padStart(2, '0');
-  if (secsEl) secsEl.textContent = String(s).padStart(2, '0');
+  daysEls.forEach((el) => { el.textContent = d; });
+  hoursEls.forEach((el) => { el.textContent = h; });
+  minsEls.forEach((el) => { el.textContent = m; });
+  secsEls.forEach((el) => { el.textContent = s; });
 }
 
 // Iniciar cuenta regresiva
@@ -861,3 +902,347 @@ if (storedConfirmation?.confirmed) {
     scroll: false,
   });
 }
+
+// ============ CARRUSELES REUTILIZABLES ============
+function initCarousel({
+  rootId,
+  mode = 'slide',
+  startIndex = 0,
+  autoplayMs = 5000,
+  posKey = 'cardPos',
+  lazyExceptInitial = false,
+}) {
+  const root = document.getElementById(rootId);
+  if (!root || PHOTOS.length === 0) return null;
+
+  const track = root.querySelector('[data-carousel-track]');
+  const slidesContainer = root.querySelector('[data-carousel-slides]');
+  const dotsContainer = root.querySelector('[data-carousel-dots]');
+  const counterEl = root.querySelector('[data-carousel-counter]');
+  const prevBtn = root.querySelector('[data-carousel-prev]');
+  const nextBtn = root.querySelector('[data-carousel-next]');
+
+  const targetContainer = mode === 'fade' ? slidesContainer : track;
+  if (!targetContainer) return null;
+
+  let currentIndex = ((startIndex % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+  let autoplayTimer = null;
+  let isPausedByHover = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isSwiping = false;
+
+  const slideEls = [];
+  const dotEls = [];
+  let scrollRafId = null;
+
+  targetContainer.replaceChildren();
+  PHOTOS.forEach((photo, idx) => {
+    const slide = document.createElement('div');
+    if (mode === 'fade') {
+      slide.className = 'hero-slide';
+    } else if (mode === 'scroll') {
+      slide.className = 'carousel-peek-slide';
+    } else {
+      slide.className = 'carousel-slide';
+    }
+
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.draggable = false;
+    img.decoding = idx === currentIndex ? 'sync' : 'async';
+    if (lazyExceptInitial && idx !== currentIndex) {
+      img.loading = 'lazy';
+    }
+    img.className = 'w-full h-full object-cover';
+    img.style.objectPosition = photo[posKey] || '50% 50%';
+
+    if (mode === 'scroll') {
+      slide.addEventListener('click', () => {
+        if (idx !== currentIndex) {
+          goTo(idx);
+          restartAutoplay();
+        }
+      });
+    }
+
+    slide.appendChild(img);
+    targetContainer.appendChild(slide);
+    slideEls.push(slide);
+  });
+
+  if (dotsContainer) {
+    dotsContainer.replaceChildren();
+    PHOTOS.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Ver foto ${idx + 1} de ${PHOTOS.length}`);
+      dot.addEventListener('click', () => {
+        goTo(idx);
+        restartAutoplay();
+      });
+      dotsContainer.appendChild(dot);
+      dotEls.push(dot);
+    });
+  }
+
+  function updateIndicators() {
+    if (mode === 'fade' || mode === 'scroll') {
+      slideEls.forEach((slide, idx) => {
+        slide.classList.toggle('is-active', idx === currentIndex);
+      });
+    }
+
+    dotEls.forEach((dot, idx) => {
+      const active = idx === currentIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `${currentIndex + 1} / ${PHOTOS.length}`;
+    }
+  }
+
+  function scrollToIndex(idx, { instant = false } = {}) {
+    if (!track) return;
+    const targetSlide = slideEls[idx];
+    if (!targetSlide) return;
+    const left = targetSlide.offsetLeft - (track.clientWidth - targetSlide.clientWidth) / 2;
+    track.scrollTo({
+      left,
+      behavior: instant || reducedMotionQuery.matches ? 'auto' : 'smooth',
+    });
+  }
+
+  function render({ instant = false } = {}) {
+    if (mode === 'slide' && track) {
+      track.style.transform = `translate3d(-${currentIndex * 100}%, 0, 0)`;
+    } else if (mode === 'scroll') {
+      scrollToIndex(currentIndex, { instant });
+    }
+    updateIndicators();
+  }
+
+  function goTo(index, options) {
+    currentIndex = ((index % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+    render(options);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (reducedMotionQuery.matches || autoplayMs <= 0 || isPausedByHover) return;
+    autoplayTimer = setInterval(() => {
+      if (document.hidden || root.offsetParent === null) return;
+      goTo(currentIndex + 1);
+    }, autoplayMs);
+  }
+
+  function restartAutoplay() {
+    startAutoplay();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goTo(currentIndex - 1);
+      restartAutoplay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goTo(currentIndex + 1);
+      restartAutoplay();
+    });
+  }
+
+  root.addEventListener('mouseenter', () => {
+    isPausedByHover = true;
+    stopAutoplay();
+  });
+
+  root.addEventListener('mouseleave', () => {
+    isPausedByHover = false;
+    startAutoplay();
+  });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(currentIndex - 1);
+      restartAutoplay();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goTo(currentIndex + 1);
+      restartAutoplay();
+    }
+  });
+
+  if (mode === 'scroll' && track) {
+    track.addEventListener('scroll', () => {
+      if (scrollRafId !== null) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = null;
+        const centerX = track.scrollLeft + track.clientWidth / 2;
+        let nearestIdx = currentIndex;
+        let nearestDist = Infinity;
+        slideEls.forEach((slide, idx) => {
+          const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+          const dist = Math.abs(slideCenter - centerX);
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearestIdx = idx;
+          }
+        });
+        if (nearestIdx !== currentIndex) {
+          currentIndex = nearestIdx;
+          updateIndicators();
+        }
+      });
+    }, { passive: true });
+  } else {
+    root.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isSwiping = true;
+      stopAutoplay();
+    }, { passive: true });
+
+    root.addEventListener('touchend', (e) => {
+      if (!isSwiping || e.changedTouches.length !== 1) return;
+      isSwiping = false;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+        goTo(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+      }
+      startAutoplay();
+    }, { passive: true });
+
+    root.addEventListener('touchcancel', () => {
+      isSwiping = false;
+      startAutoplay();
+    }, { passive: true });
+  }
+
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', () => {
+      if (reducedMotionQuery.matches) stopAutoplay();
+      else startAutoplay();
+    });
+  }
+
+  render({ instant: true });
+  startAutoplay();
+
+  return { goTo, startAutoplay, stopAutoplay };
+}
+
+initCarousel({
+  rootId: 'card-carousel',
+  mode: 'scroll',
+  startIndex: 0,
+  autoplayMs: 0,
+  posKey: 'cardPos',
+  lazyExceptInitial: true,
+});
+
+initCarousel({
+  rootId: 'hero-photo',
+  mode: 'fade',
+  startIndex: 1,
+  autoplayMs: 6000,
+  posKey: 'heroPos',
+  lazyExceptInitial: false,
+});
+
+// ============ SELECTOR DE MOCKUPS (1 / 2 / 3) ============
+function initMockupSwitcher() {
+  const validMockups = new Set(['1', '2', '3']);
+  const buttons = document.querySelectorAll('[data-set-mockup]');
+  const heroClassic = document.getElementById('hero-classic');
+  const heroPhoto = document.getElementById('hero-photo');
+
+  function revealVisibleFadeIns() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.fade-in:not(.visible)').forEach((el) => {
+      if (el.offsetParent === null) return;
+      if (reducedMotionQuery.matches) {
+        el.classList.add('visible');
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.98 && rect.bottom > 0) {
+        el.classList.add('visible');
+        fadeInObserver.unobserve(el);
+      } else {
+        fadeInObserver.observe(el);
+      }
+    });
+  }
+
+  function setMockup(rawId, { scrollTop = false } = {}) {
+    const id = validMockups.has(String(rawId)) ? String(rawId) : '1';
+    document.body.dataset.mockup = id;
+
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.setMockup === id));
+    });
+
+    if (heroClassic) heroClassic.setAttribute('aria-hidden', String(id !== '1'));
+    if (heroPhoto) heroPhoto.setAttribute('aria-hidden', String(id === '1'));
+
+    try {
+      localStorage.setItem(MOCKUP_STORAGE_KEY, id);
+    } catch (_) {}
+
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('mockup', id);
+      window.history.replaceState({}, '', url);
+    } catch (_) {}
+
+    if (scrollTop) {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+      });
+    }
+
+    requestAnimationFrame(revealVisibleFadeIns);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setMockup(btn.dataset.setMockup, { scrollTop: true });
+    });
+  });
+
+  let initial = '1';
+  try {
+    const fromQuery = new URLSearchParams(window.location.search).get('mockup');
+    if (fromQuery && validMockups.has(fromQuery)) {
+      initial = fromQuery;
+    } else {
+      const fromStorage = localStorage.getItem(MOCKUP_STORAGE_KEY);
+      if (fromStorage && validMockups.has(fromStorage)) {
+        initial = fromStorage;
+      }
+    }
+  } catch (_) {}
+
+  setMockup(initial, { scrollTop: false });
+}
+
+initMockupSwitcher();

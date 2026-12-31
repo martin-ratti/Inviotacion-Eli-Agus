@@ -37,7 +37,7 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 
-<body class="paper">
+<body class="paper" data-mockup="1">
 
   <!-- Floating petals -->
   <div id="petals-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
@@ -51,9 +51,9 @@
   </div>
 
   <main class="relative z-10">
-    <!-- ============ 1. HERO ("Nos casamos") ============ -->
-    <section
-      class="relative h-[100svh] min-h-[580px] flex flex-col items-center justify-center px-6 pt-8 pb-7 sm:pt-10 sm:pb-8 text-center overflow-hidden">
+    <!-- ============ 1A. HERO CLÁSICO (Mockup 1) ============ -->
+    <section id="hero-classic"
+      class="only-m1 relative h-[100svh] min-h-[580px] flex flex-col items-center justify-center px-6 pt-8 pb-7 sm:pt-10 sm:pb-8 text-center overflow-hidden">
 
       <div
         class="relative z-10 w-full max-w-lg h-full max-h-[740px] flex flex-col justify-between items-center mx-auto">
@@ -125,8 +125,97 @@
       </div>
     </section>
 
-    <!-- ============ 2. NUESTRA HISTORIA ============ -->
-    <section id="historia" class="relative px-6 py-16 text-center">
+    <!-- ============ 1B. HERO FOTO FULL-BLEED (Mockups 2 y 3) ============ -->
+    <section id="hero-photo" aria-hidden="true"
+      class="only-m2-m3 relative h-[100svh] min-h-[600px] flex flex-col items-center justify-between text-center overflow-hidden bg-ink">
+
+      <!-- Fondo carrusel crossfade (poblado desde src/main.js) -->
+      <div data-carousel-slides class="absolute inset-0 z-0 pointer-events-none select-none" aria-hidden="true"></div>
+
+      <!-- Scrims sutiles arriba y abajo: el centro queda luminoso para la pareja -->
+      <div class="hero-photo-scrim-top absolute inset-x-0 top-0 h-[36%] z-[1] pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-photo-scrim-bottom absolute inset-x-0 bottom-0 h-[48%] z-[1] pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Flechas laterales discretas -->
+      <button type="button" data-carousel-prev aria-label="Foto anterior"
+        class="carousel-arrow absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 opacity-50 sm:opacity-80 hover:opacity-100">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button type="button" data-carousel-next aria-label="Siguiente foto"
+        class="carousel-arrow absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 opacity-50 sm:opacity-80 hover:opacity-100">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Zona superior: Eyebrow + Nombres compactos sobre el cielo -->
+      <div class="relative z-10 w-full max-w-lg mx-auto px-6 pt-8 sm:pt-10 hero-text-shadow">
+        <p class="font-sans text-[11px] sm:text-xs tracking-[0.45em] text-cream/95 uppercase mb-2 sm:mb-2.5">Nos Casamos</p>
+        <h1 class="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[#fffaf3]">
+          <span class="name-script text-4xl sm:text-5xl md:text-6xl">Eliana</span>
+          <span class="font-serif italic text-cream/90 text-xl sm:text-2xl">&amp;</span>
+          <span class="sr-only">y</span>
+          <span class="name-script text-4xl sm:text-5xl md:text-6xl">Agustín</span>
+        </h1>
+      </div>
+
+      <!-- Zona central abierta para lucir la foto -->
+      <div class="flex-1 w-full pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Zona inferior: Fecha, lugar, contador opcional (M2), dots y desliza -->
+      <div class="relative z-10 w-full max-w-md mx-auto px-6 pb-20 sm:pb-24 hero-text-shadow flex flex-col items-center gap-3.5 sm:gap-4">
+        <div>
+          <p class="font-serif italic text-cream/90 text-sm sm:text-base mb-0.5">Sábado</p>
+          <p class="font-serif text-lg sm:text-2xl tracking-[0.2em] sm:tracking-[0.28em] whitespace-nowrap text-[#fffaf3] uppercase">06 · Marzo · 2027</p>
+          <p class="font-sans text-[11px] tracking-[0.3em] text-cream/90 uppercase mt-1">Arequito · Santa Fe</p>
+        </div>
+
+        <!-- Contador compacto flotante (solo Mockup 2) -->
+        <div class="only-m2 w-full max-w-[320px] sm:max-w-sm">
+          <div data-cd-grid class="grid grid-cols-4 gap-2">
+            <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
+              <div data-cd="days" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
+              <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-cream/85 uppercase mt-1">Días</div>
+            </div>
+            <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
+              <div data-cd="hours" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
+              <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-cream/85 uppercase mt-1">Horas</div>
+            </div>
+            <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
+              <div data-cd="mins" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
+              <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-cream/85 uppercase mt-1">Min</div>
+            </div>
+            <div class="hero-count-box flex flex-col items-center justify-center rounded-xl py-2 px-1">
+              <div data-cd="secs" class="font-serif text-xl sm:text-2xl text-[#fffaf3] font-semibold leading-none">--</div>
+              <div class="font-sans text-[9px] sm:text-[10px] tracking-widest text-cream/85 uppercase mt-1">Seg</div>
+            </div>
+          </div>
+          <div data-cd-arrived class="hidden hero-count-box rounded-xl px-4 py-2.5 text-[#fffaf3]">
+            <p class="font-serif text-base sm:text-lg">¡Llegó el gran día!</p>
+          </div>
+        </div>
+
+        <!-- Dots del carrusel hero -->
+        <div data-carousel-dots class="flex items-center justify-center gap-2 pt-0.5" role="tablist" aria-label="Elegir foto de portada"></div>
+
+        <!-- Scroll hint discreto -->
+        <a href="#historia-editorial" aria-label="Deslizar hacia abajo para leer nuestro mensaje"
+          class="inline-flex flex-col items-center gap-0.5 text-cream/90 hover:text-white transition-opacity mt-0.5">
+          <span class="font-serif italic text-[11px] sm:text-xs">desliza</span>
+          <svg width="16" height="20" viewBox="0 0 20 26" class="animate-bounce" aria-hidden="true">
+            <path d="M10 3 L10 20 M 5 15 L 10 20 L 15 15" stroke="currentColor" stroke-width="1.3" fill="none"
+              stroke-linecap="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 2A. NUESTRA HISTORIA + CARRUSEL (Mockup 1) ============ -->
+    <section id="historia" class="only-m1 relative px-6 py-16 text-center">
       <div class="divider-leaf max-w-xs mx-auto mb-6 fade-in" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 22 22">
           <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
@@ -137,14 +226,75 @@
         "El comienzo de nuestro para siempre"
       </p>
 
-      <!-- Reemplazar el div monograma por:
-           <img src="/pareja.webp" alt="Eliana y Agustín" width="640" height="853" loading="lazy"
-                class="w-full aspect-[3/4] object-cover rounded-2xl shadow-xl border border-terra/20" /> -->
-      <div class="mt-10 max-w-xs mx-auto fade-in delay-500">
-        <div
-          class="photo-stub aspect-[3/4] rounded-2xl shadow-xl border border-terra/20 flex items-center justify-center">
-          <span class="font-serif text-3xl text-cream drop-shadow">E &amp; A</span>
+      <div class="mt-10 -mx-6 sm:mx-auto sm:max-w-2xl fade-in delay-500">
+        <div id="card-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Galería de fotos de Eliana y Agustín"
+          class="relative select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terradark">
+          <!-- Pista nativa scrolleable con peek de anterior/siguiente (poblada desde src/main.js) -->
+          <div data-carousel-track class="carousel-peek-track"></div>
+
+          <!-- Controles prev / next (solo desktop, en móvil se desliza con el dedo) -->
+          <button type="button" data-carousel-prev aria-label="Foto anterior"
+            class="carousel-arrow hidden sm:inline-flex absolute left-2 top-[44%] -translate-y-1/2 z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" data-carousel-next aria-label="Siguiente foto"
+            class="carousel-arrow hidden sm:inline-flex absolute right-2 top-[44%] -translate-y-1/2 z-10">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Dots de paginación + indicador numérico debajo de las fotos -->
+          <div class="mt-2 flex items-center justify-center gap-3">
+            <div data-carousel-dots class="flex items-center justify-center gap-2" role="tablist" aria-label="Seleccionar foto"></div>
+            <span data-carousel-counter class="font-sans text-[11px] font-medium tracking-widest text-terradark/80">1 / 6</span>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 2B. BANDA EDITORIAL MARRÓN (Mockups 2 y 3) ============ -->
+    <section id="historia-editorial" class="only-m2-m3 relative bg-editorial-brown text-[#fffaf3] px-6 py-16 sm:py-20 text-center">
+      <div class="max-w-lg mx-auto">
+        <div class="opacity-85 mb-5 fade-in" aria-hidden="true">
+          <svg width="96" height="38" viewBox="0 0 120 50" class="mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#f5efe6" stroke-width="1" stroke-linecap="round" opacity="0.75">
+              <path d="M60 45 Q 55 25, 40 10" />
+              <path d="M60 45 Q 65 25, 80 10" />
+              <path d="M60 45 Q 50 30, 30 20" />
+              <path d="M60 45 Q 70 30, 90 20" />
+              <path d="M60 45 L 60 5" />
+            </g>
+            <g fill="#ebe1d1" opacity="0.9">
+              <circle cx="40" cy="10" r="1.5" />
+              <circle cx="80" cy="10" r="1.5" />
+              <circle cx="30" cy="20" r="1.5" />
+              <circle cx="90" cy="20" r="1.5" />
+              <circle cx="60" cy="5" r="1.5" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="font-sans text-[11px] tracking-[0.45em] text-sand/90 uppercase mb-4 fade-in">Nosotros</p>
+        <p class="font-sans text-base sm:text-lg leading-relaxed text-[#fffaf3]/95 max-w-md mx-auto fade-in delay-100">
+          Después de años juntos, queremos celebrar nuestro amor rodeados de las personas que más queremos. Y vos sos una de ellas.
+        </p>
+
+        <div class="flex items-center justify-center gap-3 max-w-[160px] mx-auto my-6 opacity-70" aria-hidden="true">
+          <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-sand/80"></span>
+          <svg width="14" height="14" viewBox="0 0 22 22">
+            <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#ebe1d1" />
+          </svg>
+          <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-sand/80"></span>
+        </div>
+
+        <p class="font-serif italic text-lg sm:text-xl text-sand fade-in delay-200">
+          "El comienzo de nuestro para siempre"
+        </p>
       </div>
     </section>
 
@@ -272,39 +422,87 @@
 
           <p class="font-serif text-xl text-terradark mb-1">Salón Chico de 9 de Julio</p>
           <p class="font-sans text-sm text-ink/80 leading-relaxed">Arequito<br />Santa Fe, Argentina</p>
-          <div class="mt-6 flex justify-center">
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
             <a href="https://maps.app.goo.gl/7McUs6XsjDabVpo18" target="_blank" rel="noopener noreferrer"
               class="btn-outline w-full sm:w-auto justify-center">Ver mapa</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+de+Eliana+y+Agust%C3%ADn&dates=20270306T230000Z/20270307T090000Z&details=¡Los+esperamos+para+festejar!&location=Sal%C3%B3n+Chico+de+9+de+Julio,+Arequito,+Santa+Fe,+Argentina"
+              target="_blank" rel="noopener noreferrer" class="only-m2 btn-boho w-full sm:w-auto justify-center">
+              Agendar
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Dress Code integrado al pie de la card (solo Mockup 3) -->
+          <div class="only-m3 mt-6 pt-2">
+            <div class="divider-leaf max-w-[140px] mx-auto my-4" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 22 22">
+                <path d="M11 2 Q 16 11, 11 20 Q 6 11, 11 2 Z" fill="#9caa8b" opacity="0.7" />
+              </svg>
+            </div>
+            <svg width="34" height="24" viewBox="0 0 48 32" fill="none" stroke="#8c6246" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2" aria-hidden="true">
+              <path d="M24 8a3 3 0 1 0-3-3" />
+              <path d="M24 8v3" />
+              <path d="M24 11 6 24a2.5 2.5 0 0 0 1.5 4.5h33A2.5 2.5 0 0 0 42 24L24 11Z" />
+            </svg>
+            <p class="font-sans text-[11px] tracking-[0.28em] text-terradark uppercase">Dress Code · <span class="font-bold">Elegante</span></p>
+            <p class="font-sans text-xs text-ink/75 mt-1.5 leading-relaxed max-w-xs mx-auto">
+              Te invitamos a acompañarnos con vestimenta elegante. Reservamos el blanco para la novia.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") ============ -->
-    <section class="relative px-6 py-12 text-center fade-in">
-      <h2 class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</h2>
-      <p id="countdown-subtitle" class="font-serif italic text-ink/80 mb-8">¡Cada vez falta menos!</p>
+    <!-- ============ 3B. DRESS CODE DEDICADO (Mockup 2: debajo de horarios) ============ -->
+    <section class="only-m2 relative px-6 py-10 text-center fade-in">
+      <div class="max-w-md mx-auto card-boho p-7 sm:p-8 shadow-sm">
+        <svg width="42" height="28" viewBox="0 0 48 32" fill="none" stroke="#8c6246" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-3" aria-hidden="true">
+          <path d="M24 8a3 3 0 1 0-3-3" />
+          <path d="M24 8v3" />
+          <path d="M24 11 6 24a2.5 2.5 0 0 0 1.5 4.5h33A2.5 2.5 0 0 0 42 24L24 11Z" />
+        </svg>
+        <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-1.5">Código de vestimenta</p>
+        <h2 class="font-serif text-3xl text-terradark mb-2">Dress Code</h2>
+        <p class="font-serif text-xl text-ink mb-2">Elegante</p>
+        <p class="font-sans text-sm text-ink/80 leading-relaxed max-w-xs mx-auto">
+          Te invitamos a acompañarnos con vestimenta elegante. Reservamos el blanco para la novia.
+        </p>
+      </div>
+    </section>
 
-      <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+    <!-- ============ 4. CUENTA REGRESIVA ("Agenda la fecha") (Mockups 1 y 3) ============ -->
+    <section class="only-m1-m3 relative px-6 py-12 text-center fade-in">
+      <h2 class="font-serif text-2xl text-terradark mb-2">Agendá la fecha</h2>
+      <p id="countdown-subtitle" data-cd-subtitle class="font-serif italic text-ink/80 mb-8">¡Cada vez falta menos!</p>
+
+      <div id="countdown-grid" data-cd-grid class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
         <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-          <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div id="cd-days" data-cd="days" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
           <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Días</div>
         </div>
         <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div id="cd-hours" data-cd="hours" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
           <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Horas</div>
         </div>
         <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-          <div id="cd-mins" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div id="cd-mins" data-cd="mins" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
           <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Min</div>
         </div>
         <div class="count-box flex flex-col items-center justify-center aspect-square rounded-xl p-1 sm:p-2">
-          <div id="cd-secs" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
+          <div id="cd-secs" data-cd="secs" class="font-serif text-2xl sm:text-3xl text-terradark font-semibold">--</div>
           <div class="font-sans text-[10px] sm:text-[11px] tracking-widest text-terradark uppercase mt-1">Seg</div>
         </div>
       </div>
 
-      <div id="countdown-arrived" class="hidden max-w-md mx-auto card-boho p-6 my-2">
+      <div id="countdown-arrived" data-cd-arrived class="hidden max-w-md mx-auto card-boho p-6 my-2">
         <p class="font-serif text-2xl sm:text-3xl text-terradark">¡Llegó el gran día!</p>
         <p class="font-serif italic text-ink/80 text-sm sm:text-base mt-1">Hoy celebramos nuestro casamiento.</p>
       </div>
@@ -341,6 +539,24 @@
           <p id="price-child-display" class="font-serif text-2xl text-terradark font-semibold my-2">$ A confirmar</p>
           <p class="font-sans text-[11px] text-ink/75 italic">Niños (hasta 10 años)</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 7B. DRESS CODE DEDICADO (Mockup 1: antes de RSVP) ============ -->
+    <section class="only-m1 relative px-6 py-10 text-center fade-in">
+      <div class="max-w-md mx-auto card-boho p-7 sm:p-8 shadow-sm">
+        <svg width="42" height="28" viewBox="0 0 48 32" fill="none" stroke="#8c6246" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-3" aria-hidden="true">
+          <path d="M24 8a3 3 0 1 0-3-3" />
+          <path d="M24 8v3" />
+          <path d="M24 11 6 24a2.5 2.5 0 0 0 1.5 4.5h33A2.5 2.5 0 0 0 42 24L24 11Z" />
+        </svg>
+        <p class="font-sans text-xs tracking-[0.4em] text-terradark uppercase mb-1.5">Código de vestimenta</p>
+        <h2 class="font-serif text-3xl text-terradark mb-2">Dress Code</h2>
+        <p class="font-serif text-xl text-ink mb-2">Elegante</p>
+        <p class="font-sans text-sm text-ink/80 leading-relaxed max-w-xs mx-auto">
+          Te invitamos a acompañarnos con vestimenta elegante. Reservamos el blanco para la novia.
+        </p>
       </div>
     </section>
 
@@ -482,7 +698,7 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="relative z-10 px-6 py-16 text-center">
+  <footer class="relative z-10 px-6 pt-16 pb-28 text-center">
     <div class="opacity-70 mb-6" aria-hidden="true">
       <svg width="80" height="40" viewBox="0 0 80 40" class="mx-auto">
         <g fill="none" stroke="#9caa8b" stroke-width="1" stroke-linecap="round">
@@ -497,6 +713,23 @@
       especial.</p>
     <p class="font-sans text-[11px] tracking-widest text-terradark/80 uppercase mt-10">Eliana &amp; Agustín · 2027</p>
   </footer>
+
+  <!-- Selector flotante de Mockups -->
+  <nav id="mockup-switcher" aria-label="Selector de diseño"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-24px)]">
+    <div role="tablist" aria-label="Variantes de diseño"
+      class="flex items-center gap-1 bg-ink/90 backdrop-blur-md border border-cream/15 shadow-2xl rounded-full p-1.5 overflow-x-auto">
+      <button type="button" role="tab" aria-selected="true" data-set-mockup="1" class="mockup-switcher-btn">
+        1 · Actual
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-mockup="2" class="mockup-switcher-btn">
+        2 · Foto + Contador
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-set-mockup="3" class="mockup-switcher-btn">
+        3 · Foto
+      </button>
+    </div>
+  </nav>
 
   <!-- Toast Notification -->
   <div id="toast-success" role="status" aria-live="polite" aria-atomic="true"
