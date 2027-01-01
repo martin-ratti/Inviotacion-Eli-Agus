@@ -1,7 +1,13 @@
 // Configuración editable (mantener PRICE_ADULT / PRICE_CHILD sincronizados con apps-script/Code.gs)
 const PRICE_ADULT = 90000;
 const PRICE_CHILD = 45000;
-const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
+const RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v2';
+const LEGACY_RSVP_STORAGE_KEY = 'rsvp_eli_agus_confirmed_v1';
+
+// Limpiar datos guardados de la versión anterior (precios viejos)
+try {
+  localStorage.removeItem(LEGACY_RSVP_STORAGE_KEY);
+} catch (_) {}
 const RSVP_FETCH_TIMEOUT_MS = 15000;
 
 // TODO(provisional): Reemplazar por las fotos definitivas en public/fotos/ (mantener formato .webp y ajustar heroPos si cambia el encuadre)
@@ -149,6 +155,20 @@ function saveStoredConfirmation(data) {
   try {
     localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(data));
   } catch (_) {}
+}
+
+function clearStoredConfirmation() {
+  try {
+    localStorage.removeItem(RSVP_STORAGE_KEY);
+  } catch (_) {}
+}
+
+function getStoredTotal(saved) {
+  if (!saved || typeof saved !== 'object') return 0;
+  if (typeof saved.adults === 'number' || typeof saved.kids === 'number') {
+    return ((Number(saved.adults) || 0) * PRICE_ADULT) + ((Number(saved.kids) || 0) * PRICE_CHILD);
+  }
+  return Number(saved.total) || 0;
 }
 
 function revealTransferSection({ total = 0, scroll = true } = {}) {
@@ -652,15 +672,20 @@ if (rsvpForm) {
       if (asisteVal === 'yes' && finalTotal > 0) {
         saveStoredConfirmation({
           confirmed: true,
+          adults: mayores,
+          kids: menores,
           total: finalTotal,
           timestamp: Date.now()
         });
         revealTransferSection({ total: finalTotal, scroll: true });
-      } else if (transferSection) {
-        transferSection.classList.add('hidden', 'opacity-0', 'translate-y-10');
-        transferSection.classList.remove('opacity-100', 'translate-y-0');
-        const btnShowTransfer = document.getElementById('btn-show-transfer');
-        if (btnShowTransfer) btnShowTransfer.setAttribute('aria-expanded', 'false');
+      } else {
+        clearStoredConfirmation();
+        if (transferSection) {
+          transferSection.classList.add('hidden', 'opacity-0', 'translate-y-10');
+          transferSection.classList.remove('opacity-100', 'translate-y-0');
+          const btnShowTransfer = document.getElementById('btn-show-transfer');
+          if (btnShowTransfer) btnShowTransfer.setAttribute('aria-expanded', 'false');
+        }
       }
     } catch (error) {
       if (error?.name === 'TimeoutError' || error?.name === 'AbortError') {
@@ -689,7 +714,8 @@ if (btnShowTransfer) {
       ? ((parseInt(document.getElementById('adults-count')?.value, 10) || 0) * PRICE_ADULT) +
         ((parseInt(document.getElementById('kids-count')?.value, 10) || 0) * PRICE_CHILD)
       : 0;
-    const totalToShow = saved?.total > 0 ? saved.total : currentTotal;
+    const savedTotal = getStoredTotal(saved);
+    const totalToShow = savedTotal > 0 ? savedTotal : currentTotal;
 
     revealTransferSection({ total: totalToShow, scroll: true });
   });
@@ -887,15 +913,6 @@ if (adultsInput && kidsInput) {
   kidsInput.addEventListener('change', handleGuestCommit);
   adultsInput.addEventListener('blur', handleGuestCommit);
   kidsInput.addEventListener('blur', handleGuestCommit);
-}
-
-// Restaurar visibilidad de datos bancarios si el invitado ya había confirmado anteriormente
-const storedConfirmation = readStoredConfirmation();
-if (storedConfirmation?.confirmed) {
-  revealTransferSection({
-    total: storedConfirmation.total || 0,
-    scroll: false,
-  });
 }
 
 // ============ CARRUSEL DE PORTADA (HERO FOTO) ============
