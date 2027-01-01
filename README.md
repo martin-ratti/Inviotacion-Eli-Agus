@@ -25,7 +25,6 @@ Todas las respuestas de los invitados se guardan automáticamente en una planill
 Buscá `TODO(provisional)` en el repositorio para ubicar rápido cada punto a revisar:
 * **Fotos (`public/fotos/` y `public/preview-wpp.jpg`):** actualmente son fotos de prueba; reemplazar por las definitivas (en `.webp` para portada y `1200×630` `.jpg` para la vista previa de WhatsApp) y ajustar `heroPos` en `src/main.js` si cambia el encuadre.
 * **Dominio y metatags (`index.html`):** dominio final ya configurado en `https://invitacion.eliyagus.com.ar/` (con redirect 308 desde `eliyagus.com.ar` y `www.eliyagus.com.ar`). Si reemplazan `preview-wpp.jpg`, subir el query string `?v=3` → `?v=4` para invalidar la caché de WhatsApp.
-* **Datos bancarios (`index.html` y `src/main.js`):** confirmar Alias y CVU definitivos (y evaluar sumar titular/billetera).
 * **Google Apps Script (`apps-script/Code.gs`):** recordar redesplegar una *Nueva versión* cada vez que cambien `PRICE_ADULT` / `PRICE_CHILD`.
 
 ## 🛠️ Tecnologías utilizadas

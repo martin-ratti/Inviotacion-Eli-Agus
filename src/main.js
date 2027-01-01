@@ -847,7 +847,6 @@ function fallbackCopy(text, onSuccess, onError) {
   }
 }
 
-// TODO(provisional): Mantener sincronizado con Alias/CVU definitivos en index.html
 if (copyAliasBtn) {
   copyAliasBtn.addEventListener('click', () => {
     const aliasEl = document.getElementById('account-alias');
